@@ -13,6 +13,19 @@ import { JwtService } from '@nestjs/jwt';
 import { UserLoginDto } from './dto/user-login.dto';
 import { UserRegisterDto } from './dto/user-register.dto';
 
+
+
+const LEVEL_THRESHOLDS = [0, 100, 300, 600, 1000, 1500]; 
+function getLevelFromXp(xp: number): number {
+  for (let i = LEVEL_THRESHOLDS.length - 1; i >= 0; i--) {
+    if (xp >= LEVEL_THRESHOLDS[i]) {
+      return i + 1;
+    }
+  }
+  return 1;
+}
+import { get } from 'http';
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -81,4 +94,15 @@ export class AuthService {
     }
     return user;
   }
+  async addXpToUser(userId: number, xpToAdd: number): Promise<User> {
+    const user = await this.getUserById(userId);
+    if (!user) {
+      throw new Error('User not found');
+    }
+    user.xp = user.xp  + xpToAdd;
+    user.level = getLevelFromXp(user.xp);
+
+    return this.userRepository.save(user);
+  }
+
 }

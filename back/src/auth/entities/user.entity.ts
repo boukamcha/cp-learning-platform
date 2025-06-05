@@ -1,6 +1,8 @@
 /* eslint-disable prettier/prettier */
 import { Exclude } from 'class-transformer';
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
+import { UserCompletedProblem } from '../../progress/entities/user-completed-problem.entity';
+import { UserCompletedTopic } from 'src/progress/entities/user-completed-topic';
 
 
 @Entity('AuthUser')
@@ -21,6 +23,21 @@ export class User {
   @Column()
   @Exclude()
   salt?: string;
+
+  @Column()
+  codeforcesHandle: string;
+
+  @Column()
+  xp : number;
+
+  @Column()
+  level: number; 
+
+  @OneToMany(() => UserCompletedProblem, ucp => ucp.user)
+  completedProblems: UserCompletedProblem[];
+
+  @OneToMany(() => UserCompletedTopic, uct => uct.user)
+  completedTopics: UserCompletedTopic[];
 
   
 }

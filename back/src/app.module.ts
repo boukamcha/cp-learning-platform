@@ -4,7 +4,9 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { config } from 'dotenv';
-config(); // Load environment variables from .env file
+import { RoadmapModule } from './roadmap/roadmap.module';
+import { UserProgressModule } from './progress/progress.module';
+config();
 
 
 @Module({
@@ -22,6 +24,8 @@ config(); // Load environment variables from .env file
       synchronize: true,
     }),
     AuthModule,
+    RoadmapModule,
+    UserProgressModule,
   ],
   controllers: [AppController],
   providers: [AppService],
