@@ -24,7 +24,6 @@ function getLevelFromXp(xp: number): number {
   }
   return 1;
 }
-import { get } from 'http';
 
 @Injectable()
 export class AuthService {
@@ -94,6 +93,14 @@ export class AuthService {
     }
     return user;
   }
+
+  async getUserLevel(userId: number): Promise<number> {
+    const user = await this.getUserById(userId);
+    const level =user.level;
+    return level;
+  }
+
+
   async addXpToUser(userId: number, xpToAdd: number): Promise<User> {
     const user = await this.getUserById(userId);
     if (!user) {

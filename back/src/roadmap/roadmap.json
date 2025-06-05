@@ -1,0 +1,350 @@
+[
+  {
+    "name": "Level 1: Fundamentals",
+    "topics": [
+      {
+        "name": "Time & Space Complexity",
+        "description": "Understand Big O notation and analyze algorithm efficiency.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Basic Math",
+        "description": "Essential mathematical tools for competitive programming.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "I/O & Syntax Basics",
+        "description": "Practice fast input/output and language-specific syntax.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Types, Loops & Conditionals",
+        "description": "Strengthen grasp of data types and control flow.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 2: Basic Techniques",
+    "topics": [
+      {
+        "name": "Implementation",
+        "description": "Focus on clean and correct logic for simple problems.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Brute Force & Greedy",
+        "description": "Learn to iterate through possibilities and optimize locally.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Sorting Algorithms",
+        "description": "Bubble, Merge, Quick, and their applications.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Two-Pointer Technique",
+        "description": "Efficiently solve array and string problems with dual pointers.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 3: Data Structures I",
+    "topics": [
+      {
+        "name": "Arrays & Hashing",
+        "description": "Storage, frequency counting, and collisions.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Stacks & Queues",
+        "description": "Manage order-dependent data flows.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Sets & Maps",
+        "description": "Use unordered containers for uniqueness and lookups.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Linked Lists",
+        "description": "Singly & doubly linked list operations.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 4: Problem-Solving Tools",
+    "topics": [
+      {
+        "name": "Binary Search",
+        "description": "Find elements and optimize answers in log time.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Prefix Sum & Difference Array",
+        "description": "Preprocess for constant-time range queries.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Bit Manipulation",
+        "description": "XOR tricks, bitmasks, set/unset bits logic.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Sliding Window",
+        "description": "Optimize fixed/moving window problems in arrays and strings.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 5: Number Theory & Math II",
+    "topics": [
+      {
+        "name": "GCD, LCM & Primes",
+        "description": "Euclidean algorithm, sieve of Eratosthenes.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Modular Arithmetic",
+        "description": "Handle large numbers with modulo properties.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Combinatorics & Factorials",
+        "description": "Count arrangements, nCr, Pascal’s triangle.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Math Tricks",
+        "description": "Fast exponentiation, logarithmic identities.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 6: Dynamic Programming I",
+    "topics": [
+      {
+        "name": "1D DP & Memoization",
+        "description": "Solve Fibonacci-like problems with recursion/memoization.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Knapsack & Subsets",
+        "description": "Handle binary choices and capacity constraints.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "State Optimization",
+        "description": "Reduce space and time in dynamic problems.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Prefix DP / Suffix DP",
+        "description": "Optimize from left/right ends for ranges.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 7: Graph Theory I",
+    "topics": [
+      {
+        "name": "Graph Representation",
+        "description": "Adjacency lists, matrices, edge lists.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "DFS & BFS",
+        "description": "Traverse graphs systematically.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Topological Sort",
+        "description": "Sort DAGs, detect cycles.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Connected Components",
+        "description": "Identify clusters in graphs.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 8: Advanced Data Structures",
+    "topics": [
+      {
+        "name": "Segment Trees",
+        "description": "Range queries with custom operations.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Fenwick Tree (BIT)",
+        "description": "Compact prefix sum structure.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Disjoint Set Union (DSU)",
+        "description": "Union-find for connectivity queries.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Sparse Tables",
+        "description": "Static range minimum queries (RMQ) without updates.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 9: Dynamic Programming II",
+    "topics": [
+      {
+        "name": "2D DP",
+        "description": "Solve grid/matrix-based problems.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Digit DP",
+        "description": "Count digit-based properties efficiently.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Bitmask DP",
+        "description": "DP on subsets using bit representations.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "DP on Trees",
+        "description": "Combine recursion and DP on tree structures.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 10: Graph Theory II",
+    "topics": [
+      {
+        "name": "Dijkstra & Shortest Paths",
+        "description": "Efficient pathfinding with priority queues.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Bellman-Ford & Floyd-Warshall",
+        "description": "Handle negative weights and all-pairs paths.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "MST (Prim’s & Kruskal’s)",
+        "description": "Connect all nodes with minimal total weight.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Bridges & Articulation Points",
+        "description": "Analyze connectivity robustness.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 11: Advanced Algorithms",
+    "topics": [
+      {
+        "name": "Trie & String Matching (KMP, Z)",
+        "description": "Efficient substring and pattern matching.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Union by Rank + Path Compression",
+        "description": "Optimize DSU for large graphs.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Binary Lifting & LCA",
+        "description": "Find ancestor nodes in trees.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Mo’s Algorithm",
+        "description": "Query-heavy problems on static arrays.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  },
+  {
+    "name": "Level 12: Special Topics (Optional/Expert)",
+    "topics": [
+      {
+        "name": "Geometry",
+        "description": "Computational geometry basics.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Number Theory II",
+        "description": "Advanced factorization, CRT, primality tests.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Game Theory",
+        "description": "Sprague-Grundy theorem, impartial games.",
+        "problems": [],
+        "resources": []
+      },
+      {
+        "name": "Advanced Graph Algorithms",
+        "description": "Max flow, min cut, network flows.",
+        "problems": [],
+        "resources": []
+      }
+    ]
+  }
+]
