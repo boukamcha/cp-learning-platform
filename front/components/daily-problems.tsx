@@ -4,7 +4,6 @@ import { useState, useEffect } from "react"
 import { Code, ExternalLink, Star } from "lucide-react"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
@@ -119,10 +118,10 @@ const problemSets = {
 }
 
 interface DailyProblemsProps {
-  experienceLevel: "Beginner" | "Intermediate" | "Advanced"
+  experienceLevel?: "Beginner" | "Intermediate" | "Advanced"
 }
 
-export function DailyProblems({ experienceLevel }: DailyProblemsProps) {
+export function DailyProblems({ experienceLevel = "Intermediate" }: DailyProblemsProps) {
   const [currentTopic, setCurrentTopic] = useState("Binary Search")
   const [problems, setProblems] = useState<Problem[]>([])
   const [challengeMode, setChallengeMode] = useState(false)
@@ -196,7 +195,6 @@ export function DailyProblems({ experienceLevel }: DailyProblemsProps) {
           <Code className="h-5 w-5 text-blue-600" />
           Today's Practice Problems
         </CardTitle>
-        <p className="text-sm text-blue-700">Based on your current topic: {currentTopic}</p>
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="flex items-center justify-between">
@@ -205,23 +203,17 @@ export function DailyProblems({ experienceLevel }: DailyProblemsProps) {
         </div>
         {problems.map((problem, index) => (
           <div key={index} className="p-3 rounded-lg bg-white/60 backdrop-blur-sm border border-white/20">
-            <div className="flex items-start justify-between mb-2">
+            <div className="flex items-center justify-between">
               <div className="flex-1">
                 <h4 className="font-medium text-blue-800 mb-1">{problem.title}</h4>
-                <p className="text-xs text-blue-600 mb-2">{problem.description}</p>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <Badge className={getPlatformColor(problem.platform)} variant="secondary">
-                    {problem.platform}
-                  </Badge>
-                  <Badge className={getDifficultyColor(problem.difficulty)} variant="secondary">
-                    {problem.difficulty}
-                  </Badge>
-                  <Badge variant="outline" className="text-xs">
-                    {problem.estimatedTime}
-                  </Badge>
-                </div>
+                <p className="text-xs text-blue-600">{problem.description}</p>
               </div>
-              <Button size="sm" variant="ghost" className="text-blue-600 hover:text-blue-700 hover:bg-blue-100">
+              <Button
+                size="sm"
+                variant="ghost"
+                className="text-blue-600 hover:text-blue-700 hover:bg-blue-100"
+                onClick={() => window.open(problem.url, "_blank")}
+              >
                 <ExternalLink className="h-3 w-3" />
               </Button>
             </div>

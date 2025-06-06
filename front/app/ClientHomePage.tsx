@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, Award, BookOpen, Code, Trophy, Lightbulb, Target, Calendar } from "lucide-react"
+import { ArrowRight, Award, BookOpen, Code, Trophy, Target, Calendar } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -11,7 +11,6 @@ import { Badge } from "@/components/ui/badge"
 import { UserProgress } from "@/components/user-progress"
 import { DailyTip } from "@/components/daily-tip"
 import { DailyProblems } from "@/components/daily-problems"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useState } from "react"
 import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
@@ -19,7 +18,6 @@ import { OnboardingGuard } from "@/components/onboarding-guard"
 import { StudyTimeWidget } from "@/components/study-time-widget"
 
 export default function ClientHomePage() {
-  const [experienceLevel, setExperienceLevel] = useState("beginner")
   const [showAllTopics, setShowAllTopics] = useState(false)
 
   return (
@@ -49,24 +47,23 @@ export default function ClientHomePage() {
               >
                 Learning Guide
               </Link>
+              <Link
+                href="/common-mistakes"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
+                Common Mistakes
+              </Link>
               <Link href="#" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
                 Resources
               </Link>
-              <Link href="#" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-                Progress
+              <Link
+                href="/profile"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
+                Profile
               </Link>
             </nav>
             <div className="flex items-center gap-4">
-              <Select value={experienceLevel} onValueChange={setExperienceLevel}>
-                <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="Experience Level" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="beginner">Beginner</SelectItem>
-                  <SelectItem value="intermediate">Intermediate</SelectItem>
-                  <SelectItem value="advanced">Advanced</SelectItem>
-                </SelectContent>
-              </Select>
               <UserProgress level={3} xp={280} nextLevelXp={400} />
               <Button
                 size="sm"
@@ -113,9 +110,8 @@ export default function ClientHomePage() {
             </div>
 
             <Tabs defaultValue="overview" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-4">
+              <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
-                <TabsTrigger value="current">Current Topic</TabsTrigger>
                 <TabsTrigger value="progress">Progress</TabsTrigger>
                 <TabsTrigger value="achievements">Achievements</TabsTrigger>
               </TabsList>
@@ -295,53 +291,6 @@ export default function ClientHomePage() {
                     </CardFooter>
                   </Card>
                 </div>
-              </TabsContent>
-
-              <TabsContent value="current" className="space-y-6">
-                <Card className="border-0 bg-white/60 backdrop-blur-sm">
-                  <CardHeader>
-                    <CardTitle className="text-xl">Currently Learning: Binary Search</CardTitle>
-                    <CardDescription>Master the art of efficient searching in sorted arrays</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="flex items-center gap-4">
-                      <Progress value={65} className="flex-1" />
-                      <span className="text-sm font-medium">65% Complete</span>
-                    </div>
-
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <h4 className="font-medium">What you'll learn:</h4>
-                        <ul className="text-sm text-muted-foreground space-y-1">
-                          <li>• Binary search on arrays</li>
-                          <li>• Binary search on answer</li>
-                          <li>• Lower and upper bounds</li>
-                          <li>• Ternary search basics</li>
-                        </ul>
-                      </div>
-                      <div className="space-y-2">
-                        <h4 className="font-medium">Recommended problems:</h4>
-                        <ul className="text-sm text-muted-foreground space-y-1">
-                          <li>• CF 1201C - Maximum Median</li>
-                          <li>• CF 1486C2 - Guessing the Greatest</li>
-                          <li>• SPOJ AGGRCOW - Aggressive Cows</li>
-                          <li>• CF 1201B - Permutation</li>
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-3">
-                      <Button className="flex-1">Continue Learning</Button>
-                      <Button variant="outline">View All Problems</Button>
-                      <Link href="/chatbot">
-                        <Button variant="outline">
-                          <Lightbulb className="mr-2 h-4 w-4" />
-                          Get Help
-                        </Button>
-                      </Link>
-                    </div>
-                  </CardContent>
-                </Card>
               </TabsContent>
 
               <TabsContent value="progress" className="space-y-6">

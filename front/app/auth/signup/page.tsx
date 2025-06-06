@@ -13,7 +13,6 @@ import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Progress } from "@/components/ui/progress"
 
 export default function SignupPage() {
@@ -28,7 +27,7 @@ export default function SignupPage() {
     email: "",
     password: "",
     confirmPassword: "",
-    experienceLevel: "",
+    codeforcesHandle: "",
     agreeToTerms: false,
     subscribeNewsletter: true,
   })
@@ -49,7 +48,7 @@ export default function SignupPage() {
 
     if (step === 1) {
       // Validate step 1
-      if (!formData.firstName || !formData.lastName || !formData.email) {
+      if (!formData.firstName || !formData.lastName || !formData.email || !formData.codeforcesHandle) {
         setError("Please fill in all required fields")
         return
       }
@@ -222,21 +221,18 @@ export default function SignupPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="experience">Experience Level</Label>
-                    <Select
-                      value={formData.experienceLevel}
-                      onValueChange={(value) => handleInputChange("experienceLevel", value)}
+                    <Label htmlFor="codeforcesHandle">Codeforces Handle *</Label>
+                    <Input
+                      id="codeforcesHandle"
+                      placeholder="your_codeforces_username"
+                      value={formData.codeforcesHandle}
+                      onChange={(e) => handleInputChange("codeforcesHandle", e.target.value)}
                       disabled={isLoading}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select your experience level" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="beginner">Beginner - New to competitive programming</SelectItem>
-                        <SelectItem value="intermediate">Intermediate - Some experience with algorithms</SelectItem>
-                        <SelectItem value="advanced">Advanced - Experienced with complex algorithms</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      required
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      We'll use this to sync your problem-solving progress
+                    </p>
                   </div>
                 </>
               ) : (

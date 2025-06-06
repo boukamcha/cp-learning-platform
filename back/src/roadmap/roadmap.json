@@ -5,20 +5,49 @@
       {
         "name": "Time & Space Complexity",
         "description": "Understand Big O notation and analyze algorithm efficiency.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Again Twenty Five!","link":"https://codeforces.com/problemset/problem/630/A"},
+          {"title":"Tricky Sum","link":"https://codeforces.com/problemset/problem/598/A"},
+          {"title":"Divisibility Problem","link":"https://codeforces.com/problemset/problem/1328/A"},
+          {"title":"Calculating Function","lnik":"https://codeforces.com/problemset/problem/486/A"},
+          {"title":"Promo","lnik":"https://codeforces.com/problemset/problem/1697/B"}
+        ],
+        "resources": [
+          {"title":"Mastering Big O Notation: Understanding Time and Space Complexity in Algorithms | Chinenye Okeke","link":"https://medium.com/@DevChy/introduction-to-big-o-notation-time-and-space-complexity-f747ea5bca58"},
+          {"title":" Introduction to Big-O WilliamFiset","link":"https://www.youtube.com/watch?v=zUUkiEllHG0&ab_channel=WilliamFiset"},
+          {"title":"Time Complexity | USACO Guide","link":"https://usaco.guide/bronze/time-comp?lang=cpp"},
+          {"title":" Complete Guide On Complexity Analysis – Data Structure and Algorithms Tutorial | Geeks for Geeks","link":"https://www.geeksforgeeks.org/complete-guide-on-complexity-analysis/"},
+          {"title":"A Time Complexity Guide By UnexpectedValue","link":"https://codeforces.com/blog/entry/104888"},
+          {"title":"How to determine the solution of a problem by looking at its constraints? By eanacra","link":"https://codeforces.com/blog/entry/21344"}
+        ]
       },
       {
         "name": "Basic Math",
         "description": "Essential mathematical tools for competitive programming.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Two Divisors","link":"https://codeforces.com/contest/1916/problem/B"},
+          {"title":"LCM Problem","link":"https://codeforces.com/problemset/problem/1389/A"},
+          {"title":"Bestie","link":"https://codeforces.com/problemset/problem/1732/A"},
+          {"title":"Exciting Bets","link":"https://codeforces.com/problemset/problem/1543/A"},
+          {"title":"Dora and C++","link":"https://codeforces.com/contest/2007/problem/C"},
+          {"title":"We Were Both Children","link":"https://codeforces.com/problemset/problem/1850/F"}
+        ],
+        "resources": [
+          {"title":"GCD of Two Numbers in C++ | Geeks for Geeks","link":"https://www.geeksforgeeks.org/gcd-in-cpp/"},
+          {"title":"Properties Of GCD function","link":"https://codeforces.com/blog/entry/95694"},
+          {"title":"Find All Divisors of a Natural Number in C++ - Set 2","link":"https://www.tutorialspoint.com/find-all-divisors-of-a-natural-number-set-2-in-cplusplus"},
+          {"title":"what is the complexity of harmonic series","link":"https://math.stackexchange.com/questions/2406498/what-is-the-complexity-of-harmonic-series"},
+          {"title":"Investigating harmonic numbers By Proofy","link":"https://codeforces.com/blog/entry/118001"}
+        ]
       },
       {
         "name": "I/O & Syntax Basics",
         "description": "Practice fast input/output and language-specific syntax.",
         "problems": [],
-        "resources": []
+        "resources": [
+          {"title":"Fast Input & Output","link":"https://usaco.guide/general/fast-io?lang=cpp"},
+          {"title":"Fast Input Output","link":"https://www.youtube.com/watch?v=aNF4DEluWnI&ab_channel=CrapTheCoder"}
+        ]
       },
       {
         "name": "Types, Loops & Conditionals",
@@ -32,16 +61,30 @@
     "name": "Level 2: Basic Techniques",
     "topics": [
       {
-        "name": "Implementation",
-        "description": "Focus on clean and correct logic for simple problems.",
-        "problems": [],
+        "name": "Brute Force",
+        "description": "Explore exhaustive search methods for small inputs.",
+        "problems": [
+          {"title":"","link":""}
+        ],
         "resources": []
       },
       {
-        "name": "Brute Force & Greedy",
-        "description": "Learn to iterate through possibilities and optimize locally.",
-        "problems": [],
-        "resources": []
+        "name": "Basic Greedy Algorithms",
+        "description": "Learn to make optimal choices at each step.",
+        "problems": [
+          {"title":"Captain Flint and Crew Recruitment","link":"https://codeforces.com/contest/1388/problem/A"},
+          {"title":"Card Game","link":"https://codeforces.com/contest/1270/problem/A"},
+          {"title":"Silent Classroom","link":"https://codeforces.com/contest/1166/problem/A"},
+          {"title":"Sale","link":"https://codeforces.com/contest/34/problem/B"},
+          {"title":"Watching a movie","link":"https://codeforces.com/contest/499/problem/A"},
+          {"title":"Stairs","link":"https://codeforces.com/contest/1419/problem/B"},
+          {"title":"A Prank","link":"https://codeforces.com/contest/1062/problem/A"}
+        ],
+        "resources": [
+          {"title":"Introduction to Greedy Algorithms","link":"https://usaco.guide/bronze/intro-greedy?lang=cpp"},
+          {"title":"Greedy Algorithms with Sorting","link":"https://usaco.guide/silver/greedy-sorting?lang=cpp"},
+          {"title":"Greedy Algoritm by Abdul Bari","link":"https://www.youtube.com/playlist?list=PL8zDQ1C22qvvwdkPj1uXLpwzcYDJtjnze"}
+        ]
       },
       {
         "name": "Sorting Algorithms",
