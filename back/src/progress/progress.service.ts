@@ -96,8 +96,6 @@ export class UserProgressService {
 
         const problems = await this.roadmapService.findAllProblems();
         let newCompletions = 0;
-        console.log(`Found ${problems.length} problems in the roadmap.`);
-        console.log(`User ${userId} has solved ${solvedSet.size} problems on Codeforces.`);
 
         for (const problem of problems) {
             const key = `${problem.contestId}-${problem.index}`;
