@@ -2,11 +2,24 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Problem } from './entities/problem.entity';
 import { Repository } from 'typeorm';
+import { Level } from './entities/level.entity';
+import { Topic } from './entities/topic.entity';
+import { Resource } from './entities/resource.entity';
+import { extractContestIdAndIndex } from '../utils/codeforces';
+
+
+
 @Injectable()
 export class RoadmapService {
     constructor(
-    @InjectRepository(Problem)
-        private readonly problemRepository: Repository<Problem>,
+    @InjectRepository(Level) 
+    private levelRepository: Repository<Level>,
+    @InjectRepository(Topic) 
+    private topicRepository: Repository<Topic>,
+    @InjectRepository(Problem) 
+    private problemRepository: Repository<Problem>,
+    @InjectRepository(Resource) 
+    private resourceRepository: Repository<Resource>,
     ) {}
 
     async countProblemsByTopic(topicId: number): Promise<number> {
@@ -24,19 +37,66 @@ export class RoadmapService {
         });
     }
 
-    // Find all problems in a topic
     async findProblemsByTopic(topicId: number): Promise<Problem[]> {
         return this.problemRepository.find({
             where: { topic: { id: topicId } },
         });
     }
 
-    //find all problems 
     async findAllProblems(): Promise<Problem[]> {
         return this.problemRepository.find({
             relations: ['topic'],
         });
     }
+
+
+
+    async createLevel(name: string): Promise<Level> {
+    const level = this.levelRepository.create({ name });
+    return await this.levelRepository.save(level);
+  }
+
+  async createTopic(name: string, description: string, level: Level): Promise<Topic> {
+    const topic = this.topicRepository.create({ name, description, level });
+    return await this.topicRepository.save(topic);
+  }
+
+  async createProblem(title: string, link: string, topic: Topic): Promise<Problem> {
+    const { contestId, index } = extractContestIdAndIndex(link);
+    const problem = this.problemRepository.create({
+        title,
+        link,
+        contestId,
+        index,
+        xp: 100,
+        topic,
+    });
+    return await this.problemRepository.save(problem);
+  }
+
+  async createResource(title: string, link: string, topic: Topic): Promise<Resource> {
+    const resource = this.resourceRepository.create({ title, link, topic });
+    return await this.resourceRepository.save(resource);
+  }
+
+  async seedFromRoadmap(roadmap: any) {
+    for (const levelData of roadmap) {
+      const level = await this.createLevel(levelData.name);
+
+      for (const topicData of levelData.topics) {
+        const topic = await this.createTopic(topicData.name, topicData.description, level);
+
+        for (const problemData of topicData.problems) {
+          const link = problemData.link ?? problemData.lnik;
+          await this.createProblem(problemData.title, link, topic);
+        }
+
+        for (const resourceData of topicData.resources) {
+          await this.createResource(resourceData.title, resourceData.link, topic);
+        }
+      }
+    }
+  }
 
 
 

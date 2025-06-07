@@ -12,6 +12,10 @@ export class UserRegisterDto {
     email: string;
 
     @IsNotEmpty()
+    @IsString()
+    codeforcesHandle: string;
+
+    @IsNotEmpty()
     @IsStrongPassword()
     password: string;
 

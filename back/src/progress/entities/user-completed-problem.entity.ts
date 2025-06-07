@@ -1,6 +1,5 @@
-// src/user-progress/entities/user-completed-problem.entity.ts
-import { Entity, PrimaryGeneratedColumn, ManyToOne, CreateDateColumn, Unique } from 'typeorm';
-import { User } from '../../auth/entities/user.entity';   // Adjust path if needed
+import { Entity, PrimaryGeneratedColumn, ManyToOne, Unique } from 'typeorm';
+import { User } from '../../auth/entities/user.entity';
 import { Problem } from '../../roadmap/entities/problem.entity';
 
 @Entity()
@@ -15,6 +14,4 @@ export class UserCompletedProblem {
   @ManyToOne(() => Problem, { onDelete: 'CASCADE' })
   problem: Problem;
 
-  @CreateDateColumn()
-  completedAt: Date;
 }

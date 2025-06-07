@@ -1,11 +1,10 @@
-// src/user-progress/user-progress.service.ts
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UserCompletedProblem } from './entities/user-completed-problem.entity';
-import { UserCompletedTopic } from './entities/user-completed-topic';
-import { RoadmapService } from 'src/roadmap/roadmap.service';
-import { AuthService } from 'src/auth/auth.service';
+import { UserCompletedTopic } from './entities/user-completed-topic.entity';
+import { RoadmapService } from '../roadmap/roadmap.service';
+import { AuthService } from '../auth/auth.service';
 
 
 
@@ -79,8 +78,9 @@ export class UserProgressService {
             throw new Error("User has not set their Codeforces handle");
         }
 
-        const response = await fetch(`https://codeforces.com/api/user.status?handle=${user.codeforcesHandle}&from=1&count=1000`);
+        const response = await fetch(`https://codeforces.com/api/user.status?handle=${user.codeforcesHandle}&from=1&count=100000`);
         const data = await response.json();
+        
 
         if (data.status !== 'OK') {
             throw new Error('Failed to fetch data from Codeforces');
@@ -96,6 +96,8 @@ export class UserProgressService {
 
         const problems = await this.roadmapService.findAllProblems();
         let newCompletions = 0;
+        console.log(`Found ${problems.length} problems in the roadmap.`);
+        console.log(`User ${userId} has solved ${solvedSet.size} problems on Codeforces.`);
 
         for (const problem of problems) {
             const key = `${problem.contestId}-${problem.index}`;

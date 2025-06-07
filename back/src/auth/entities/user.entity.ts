@@ -2,7 +2,7 @@
 import { Exclude } from 'class-transformer';
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { UserCompletedProblem } from '../../progress/entities/user-completed-problem.entity';
-import { UserCompletedTopic } from 'src/progress/entities/user-completed-topic';
+import { UserCompletedTopic } from '../../progress/entities/user-completed-topic.entity';
 
 
 @Entity('AuthUser')

@@ -89,14 +89,37 @@
       {
         "name": "Sorting Algorithms",
         "description": "Bubble, Merge, Quick, and their applications.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Indian Summer","link":"https://codeforces.com/contest/44/problem/A"},
+          {"title":"Rank List","link":"https://codeforces.com/problemset/problem/166/A"},
+          {"title":"Cherry Bomb","link":"https://codeforces.com/problemset/problem/2106/C"},
+          {"title":"Team Training","link":"https://codeforces.com/problemset/problem/2091/B"},
+          {"title":"Splitting Items","link":"https://codeforces.com/problemset/problem/2004/C"}
+        ],
+        "resources": [
+          {"title":"Sort in C++ Standard Template Library (STL) | Geeks for Geeks","link":"https://www.geeksforgeeks.org/sort-algorithms-the-c-standard-template-library-stl/"},
+          {"title":"Custom Comparators | USACO Guide","link":"https://usaco.guide/silver/sorting-custom?lang=cpp"},
+          {"title":"All sorting algorithms at one place | Programiz","link":"https://www.programiz.com/dsa/sorting-algorithm"}
+          
+        ]
       },
       {
         "name": "Two-Pointer Technique",
         "description": "Efficiently solve array and string problems with dual pointers.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Number of Pairs","link":"https://codeforces.com/problemset/problem/1538/C"},
+          {"title":"Books","link":"https://codeforces.com/contest/279/problem/B"},
+          {"title":"Cellular Network","link":"https://codeforces.com/contest/702/problem/C"},
+          {"title":"They Are Everywhere","link":"https://codeforces.com/problemset/problem/701/C"},
+          {"title":"Eating Candies","link":"https://codeforces.com/contest/1669/problem/F"},
+          {"title":"Three Parts of the Array","link":"https://codeforces.com/problemset/problem/1006/C"}
+          
+        ],
+        "resources": [
+          {"title":"Two Pointers Method | CF EDU","link":"https://codeforces.com/edu/course/2/lesson/9"},
+          {"title":"Two Pointers | USACO Guide","link":"https://usaco.guide/silver/two-pointers?lang=cpp"},
+          {"title":"Two Pointers Technique | Geeks for Geeks","link":"https://www.geeksforgeeks.org/two-pointers-technique/"}
+        ]
       }
     ]
   },
@@ -104,29 +127,53 @@
     "name": "Level 3: Data Structures I",
     "topics": [
       {
-        "name": "Arrays & Hashing",
-        "description": "Storage, frequency counting, and collisions.",
+        "name": "Vectors & Arrays",
+        "description": "Dynamic arrays and fixed-size arrays in C++.",
         "problems": [],
-        "resources": []
+        "resources": [
+          {"title":"C++ Arrays","link":"https://www.programiz.com/cpp-programming/arrays"},
+          {"title":"C++ Multidimensional Arrays | Programiz","link":"C++ Multidimensional Arrays | Programiz"},
+          {"title":"C++ Vectors | Programiz","link":"https://www.programiz.com/cpp-programming/vectors"},
+          {"title":" Complete C++ STL in 1 Video | Time Complexity and Notes | take U forward","link":"https://www.youtube.com/watch?v=RRVYpIET_RU&ab_channel=takeUforward"}
+        ]
       },
       {
         "name": "Stacks & Queues",
         "description": "Manage order-dependent data flows.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Laptops","link":"https://codeforces.com/problemset/problem/456/A"},
+          {"title":"Bit++","link":"https://codeforces.com/problemset/problem/282/A"},
+          {"title":"Another price equalization","link":"https://codeforces.com/problemset/problem/1234/A"},
+          {"title":"Building Permutation","link":"https://codeforces.com/problemset/problem/285/C"},
+          {"title":"Queue","link":"https://codeforces.com/problemset/problem/545/D"}
+        ],
+        "resources": [
+          {"title":"C++ Stack | Programiz","link":"https://www.programiz.com/cpp-programming/stack"},
+          {"title":"C++ Queue | Programiz","link":"https://www.programiz.com/cpp-programming/queue"},
+          {"title":"C++ Deque | Programiz","link":"https://www.programiz.com/cpp-programming/deque"}
+        ]
       },
       {
         "name": "Sets & Maps",
         "description": "Use unordered containers for uniqueness and lookups.",
-        "problems": [],
-        "resources": []
-      },
-      {
-        "name": "Linked Lists",
-        "description": "Singly & doubly linked list operations.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Is your horseshoe on the other hoof?","link":"https://codeforces.com/problemset/problem/1669/C"},
+          {"title":"Pangram","link":"https://codeforces.com/problemset/problem/520/A"},
+          {"title":"Diversity","link":"https://codeforces.com/problemset/problem/844/A"},
+          {"title":"Flipping Game","link":"https://codeforces.com/problemset/problem/327/A"},
+          {"title":"Boxes Packing","link":"https://codeforces.com/contest/903/problem/C"},
+          {"title":"Registration system","link":"https://codeforces.com/contest/4/problem/C"}
+        ],
+        "resources": [
+          {"title":"C++ Set | Programiz","link":"https://www.programiz.com/cpp-programming/set"},
+          {"title":" Unordered Set | C++ STL (Standard Template Library) | std::unordered_set 🔥 Knowledge Center","link":"https://www.youtube.com/watch?v=g5RGA50LGCA&list=PL1w8k37X_6L9NXrP1D31hDTKcdAPIL0cG&index=15&ab_channel=KnowledgeCenter"},
+          {"title":"C++ Multiset | Programiz","link":"https://www.programiz.com/cpp-programming/multiset"},
+          {"title":"C++ Map | Programiz","link":"https://www.programiz.com/cpp-programming/map"},
+          {"title":"C++ Unordered Map | Programiz","link":"https://www.programiz.com/cpp-programming/unordered_map"},
+          {"title":"Blowing up unordered_map, and how to stop getting hacked on it","link":"https://codeforces.com/blog/entry/62393"}
+        ]
       }
+    
     ]
   },
   {
@@ -135,26 +182,73 @@
       {
         "name": "Binary Search",
         "description": "Find elements and optimize answers in log time.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Robin Hood in Town","link":"https://codeforces.com/contest/2014/problem/C"},
+          {"title":"Brightness Begins","link":"https://codeforces.com/contest/2020/problem/B"},
+          {"title":"Queries about less or equal elements","link":"https://codeforces.com/contest/600/problem/B"},
+          {"title":"Maximum Median","link":"https://codeforces.com/contest/1201/problem/C"},
+          {"title":"Meeting on the Line","link":"https://codeforces.com/problemset/problem/1730/B"},
+          {"title":"Magic Ship","link":"https://codeforces.com/problemset/problem/1117/C"},
+          {"title":"The Meeting Place Cannot Be Changed","link":"https://codeforces.com/contest/782/problem/B"}
+        ],
+        "resources": [
+          {"title":"Binary Search tutorial | Errichto Algorithms","link":"https://www.youtube.com/watch?v=GU7DpgHINWQ&list=PLl0KD3g-oDOHpWRyyGBUJ9jmul0lUOD80&index=4&ab_channel=ErrichtoAlgorithms"},
+          {"title":" Binary Search | EDU","link":"https://codeforces.com/edu/course/2/lesson/6"},
+          {"title":"Binary Search | USACO Guide","link":"https://usaco.guide/silver/binary-search?lang=cpp"},
+          {"title":"Binary Search - Codeforces EDU","link":"https://codeforces.com/edu/course/2/lesson/8"}
+        ]
       },
       {
         "name": "Prefix Sum & Difference Array",
         "description": "Preprocess for constant-time range queries.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Karen and Coffee","link":"https://codeforces.com/contest/816/problem/B"},
+          {"title":"Encrypting Messages","link":"https://codeforces.com/contest/177/problem/D2"},
+          {"title":"Approximating a Constant Range","link":"https://codeforces.com/contest/602/problem/B"},
+          {"title":"Odd Queries","link":"https://codeforces.com/contest/1807/problem/D"},
+          {"title":"Fence","link":"https://codeforces.com/problemset/problem/363/B"},
+          {"title":"Kuriyama Mirai's Stones","link":"https://codeforces.com/contest/433/problem/B"},
+          {"title":"Black and White Stripe","link":"https://codeforces.com/contest/1690/problem/D"},
+          {"title":"Sums of Segments","link":"https://codeforces.com/contest/2026/problem/D"}
+        ],
+        "resources": [
+          {"title":"Prefix Sums - Problems | Errichto Algorithms","link":"https://www.youtube.com/watch?v=PhgtNY_-CiY&ab_channel=ErrichtoAlgorithms"},
+          {"title":"Introduction to Prefix Sums | USACO Guide","link":"https://usaco.guide/silver/prefix-sums?lang=cpp"},
+          {"title":"An Introduction To Difference Arrays By arujbansal","link":"https://codeforces.com/blog/entry/78762"},
+          {"title":"Understanding Difference Array: The Underrated Constant Time Range Update Algorithm (Part 1) | Ishank Katiyar","link":"https://medium.com/@ishankkatiyar162/understanding-difference-array-the-underrated-constant-time-range-update-algorithm-part-1-e432ada7f1f5"}
+        ]
       },
       {
         "name": "Bit Manipulation",
         "description": "XOR tricks, bitmasks, set/unset bits logic.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Raising Bacteria","link":"https://codeforces.com/problemset/problem/579/A"},
+          {"title":"Bits","link":"https://codeforces.com/problemset/problem/484/A"},
+          {"title":"XORwice","link":"https://codeforces.com/problemset/problem/1421/A"},
+          {"title":"And Then There Were K","link":"https://codeforces.com/problemset/problem/1527/A"},
+          {"title":"AND 0, Sum Big","link":"https://codeforces.com/problemset/problem/1514/B"},
+          {"title":"Cat, Fox and the Lonely Array","link":"https://codeforces.com/contest/1973/problem/B"},
+          {"title":"XOR on Segment","link":"https://codeforces.com/problemset/problem/242/E"},
+          {"title":"Interesting Array","link":"https://codeforces.com/contest/482/problem/B"}
+        ],
+        "resources": [
+          {"title":"C++ Bitwise Operators | Programiz","link":"https://www.programiz.com/cpp-programming/bitwise-operators"},
+          {"title":"Bitwise operations for beginners By Errichto","link":"https://codeforces.com/blog/entry/73490"},
+          {"title":"Bit manipulation | CP Algorithms","link":"https://cp-algorithms.com/algebra/bit-manipulation.html"},
+          {"title":"Intro to Bitwise Operators | USACO Guide","link":"https://usaco.guide/silver/intro-bitwise?lang=cpp"}
+        ]
       },
       {
         "name": "Sliding Window",
         "description": "Optimize fixed/moving window problems in arrays and strings.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"2^Sort","link":"https://codeforces.com/problemset/problem/1692/G"},
+          {"title":"Inaccurate Subsequence Search","link":"https://codeforces.com/contest/1955/problem/D"}
+        ],
+        "resources": [
+          {"title":"Mastering Sliding Window Techniques | Ankit Singh","link":"https://medium.com/@rishu__2701/mastering-sliding-window-techniques-48f819194fd7"},
+          {"title":"Sliding Window Technique | USACO Guide","link":"https://usaco.guide/gold/sliding-window?lang=cpp"}
+        ]
       }
     ]
   },
@@ -162,28 +256,84 @@
     "name": "Level 5: Number Theory & Math II",
     "topics": [
       {
-        "name": "GCD, LCM & Primes",
+        "name": "Sieve, Prime Factorization and Divisors ",
         "description": "Euclidean algorithm, sieve of Eratosthenes.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Sherlock and his girlfriend","link":"https://codeforces.com/contest/776/problem/B"},
+          {"title":"T-primes","link":"https://codeforces.com/problemset/problem/230/B"},
+          {"title":"From Hero to Zero","link":"https://codeforces.com/contest/1175/problem/A"},
+          {"title":"Noldbach problem","link":"https://codeforces.com/problemset/problem/17/A"},
+          {"title":"Colliders","link":"https://codeforces.com/problemset/problem/154/B"},
+          {"title":"Soldier and Number Game","link":"https://codeforces.com/contest/546/problem/D"}
+        ],
+        "resources": [
+          {"title":"Sieve of Eratosthenes | CP Algorithms","link":"https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html"},
+          {"title":"21.1 Primes and factors | CPH","link":"https://usaco.guide/CPH.pdf#page=207"},
+          {"title":"Basic Number Theory-2 | HackerEarth","link":"https://www.hackerearth.com/practice/math/number-theory/basic-number-theory-2/tutorial/"},
+          {"title":"Divisibility | USACO Guide","link":"https://usaco.guide/gold/divisibility?lang=cpp"},
+          {"title":"Prime Factorization using Sieve O(log n) for multiple queries","link":"https://www.geeksforgeeks.org/prime-factorization-using-sieve-olog-n-multiple-queries/"}
+        ]
       },
       {
         "name": "Modular Arithmetic",
         "description": "Handle large numbers with modulo properties.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Cut and Paste","link":"https://codeforces.com/contest/1281/problem/C"},
+          {"title":"Santa's Bot","link":"https://codeforces.com/contest/1279/problem/D"},
+          {"title":"Tiles","link":"https://codeforces.com/contest/1178/problem/C"},
+          {"title":"Ivan the Fool and the Probability Theory","link":"https://codeforces.com/contest/1248/problem/C"},
+          {"title":"Fafa and Ancient Alphabet","link":"https://codeforces.com/contest/935/problem/D"},
+          {"title":"Beautiful Numbers","link":"https://codeforces.com/contest/300/problem/C"},
+          {"title":"Two chandeliers","link":"https://codeforces.com/problemset/problem/1500/B"}
+        ],
+        "resources": [
+          {"title":"Modular Arithmetic for Beginners","link":"https://codeforces.com/blog/entry/72527"},
+          {"title":"Modular Arithmetic in C++ | Geeks for Geeks","link":"https://www.geeksforgeeks.org/modular-arithmetic/"},
+          {"title":" Linear Congruence Equation | CP Algorithms","link":"https://cp-algorithms.com/algebra/linear_congruence_equation.html"},
+          {"title":"Chinese Remainder Theorem | CP Algorithms","link":"https://cp-algorithms.com/algebra/chinese-remainder-theorem.html"},
+          {"title":"Intersection of two arithmetic progressions","link":"https://mathoverflow.net/questions/128382/intersection-of-two-arithmetic-progressions"}
+        ]
       },
       {
         "name": "Combinatorics & Factorials",
         "description": "Count arrangements, nCr, Pascal’s triangle.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"The World is a Theatre","link":"https://codeforces.com/contest/131/problem/C"},
+          {"title":"Matrix","link":"https://codeforces.com/problemset/problem/364/A"},
+          {"title":"Almost Identity Permutations","link":"https://codeforces.com/problemset/problem/888/D"},
+          {"title":"Beautiful Numbers","link":"https://codeforces.com/contest/300/problem/C"},
+          {"title":"How Does the Rook Move?","link":"https://codeforces.com/problemset/problem/1957/C"},
+          {"title":"Count GCD","link":"https://codeforces.com/contest/1750/problem/D"},
+          {"title":"Counting Paths","link":"https://codeforces.com/problemset/problem/1692/J"},
+          {"title":"Counting Triangles","link":"https://codeforces.com/problemset/problem/1692/K"}
+        ],
+        "resources": [
+          {"title":"Combinatorics | USACO Guide","link":"https://usaco.guide/gold/combo?lang=cpp"},
+          {"title":"Binomial Coefficients","link":"https://cp-algorithms.com/combinatorics/binomial-coefficients.html"},
+          {"title":"The Inclusion-Exclusion Principle | CP Algorithms","link":"https://cp-algorithms.com/combinatorics/inclusion-exclusion.html"},
+          {"title":"Catalan Numbers","link":"https://cp-algorithms.com/combinatorics/catalan-numbers.html#catalan-numbers"},
+          {"title":"Derangements | USACO Guide","link":"https://usaco.guide/gold/combo?lang=cpp#derangements"},
+          {"title":"Lucas Theorem – Proof and Applications | forthright48","link":"https://forthright48.com/lucas-theorem-proof-and-applications/"}
+        ]
       },
       {
-        "name": "Math Tricks",
+        "name": "Probabilities and Expected Values",
         "description": "Fast exponentiation, logarithmic identities.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Die Roll","link":"https://codeforces.com/problemset/problem/9/A"},
+          {"title":"Archer","link":"https://codeforces.com/problemset/problem/312/B"},
+          {"title":"Dreamoon and WiFi","link":"https://codeforces.com/problemset/problem/476/B"},
+          {"title":"Little Pony and Expected Maximum","link":"https://codeforces.com/problemset/problem/453/A"},
+          {"title":"Random Events","link":"https://codeforces.com/problemset/problem/1461/C"},
+          {"title":"Wet Shark and Flowers","link":"https://codeforces.com/contest/621/problem/C"},
+          {"title":"Bad Luck Island","link":"https://codeforces.com/problemset/problem/540/D"},
+          {"title":"Andrey and Problem","link":"https://codeforces.com/problemset/problem/442/B"}
+
+        ],
+        "resources": [
+          {"title":"Sums and Expected Value — part 1 By Errichto","link":"https://codeforces.com/blog/entry/62690"},
+          {"title":"Understanding Probabilities","link":"https://www.topcoder.com/thrive/articles/Understanding%20Probabilities"}
+        ]
       }
     ]
   },
@@ -191,28 +341,77 @@
     "name": "Level 6: Dynamic Programming I",
     "topics": [
       {
-        "name": "1D DP & Memoization",
-        "description": "Solve Fibonacci-like problems with recursion/memoization.",
-        "problems": [],
-        "resources": []
+        "name": "Knapsack and Basic Dynamic Programming",
+        "description": "Solve Fibonacci-like problems with recursion/memoization,Handle binary choices and capacity constraints.",
+        "problems": [
+          {"title":"Kefa and First Steps","link":"https://codeforces.com/problemset/problem/580/A"},
+          {"title":"Knapsack","link":"https://codeforces.com/contest/1446/problem/A"},
+          {"title":"Boredom","link":"https://codeforces.com/problemset/problem/455/A"},
+          {"title":"Flowers","link":"https://codeforces.com/problemset/problem/474/D"},
+          {"title":"The Values You Can Make","link":"https://codeforces.com/contest/687/problem/C"},
+          {"title":"Mortal Kombat Tower","link":"https://codeforces.com/problemset/problem/1418/C"},
+          {"title":"Colored Balls","link":"https://codeforces.com/problemset/problem/1954/D"},
+          {"title":"Minimizing the Sum","link":"https://codeforces.com/problemset/problem/1969/C"}
+        ],
+        "resources": [
+          {"title":"Introduction to Dynamic Programming | CP Algorithms","link":"https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"},
+          {"title":"Dynamic Programming lecture #1 - Fibonacci, iteration vs recursion | Errichto Algorithms","link":"https://www.youtube.com/watch?v=YBSt1jYwVfU&ab_channel=ErrichtoAlgorithms"},
+          {"title":"Introduction to DP | USACO Guide","link":"https://usaco.guide/gold/intro-dp?lang=cpp"},
+          {"title":"AtCoder DP Editorial","link":"https://nwatx.me/post/atcoderdp"},
+          {"title":"0/1 Knapsack Problem | Geeks for Geeks","link":"https://www.geeksforgeeks.org/0-1-knapsack-problem-dp-10/"}
+
+          
+        ]
       },
       {
-        "name": "Knapsack & Subsets",
-        "description": "Handle binary choices and capacity constraints.",
-        "problems": [],
-        "resources": []
+        "name": "Digit DP",
+        "description": "Count properties of numbers with digit constraints.",
+        "problems": [
+          {"title":"Divisibility","link":"https://codeforces.com/problemset/problem/630/J"},
+          {"title":"Little Elephant and Interval","link":"https://codeforces.com/problemset/problem/204/A"},
+          {"title":"Magic Numbers","link":"https://codeforces.com/contest/628/problem/D"},
+          {"title":"Beautiful numbers","link":"https://codeforces.com/problemset/problem/55/D"}
+
+
+        ],
+        "resources": [
+          {"title":"Digit DP By flash_7","link":"https://codeforces.com/blog/entry/539"},
+          {"title":"DIGIT DP Tutorial [ITERATIVE] By Jon.Snow","link":"https://codeforces.com/blog/entry/77096"},
+          {"title":"Digit DP 'tricks' By gnudgnaoh","link":"https://codeforces.com/blog/entry/95488"}
+        ]
       },
       {
-        "name": "State Optimization",
-        "description": "Reduce space and time in dynamic problems.",
-        "problems": [],
-        "resources": []
+        "name": "Bitmask DP",
+        "description": "DP on subsets using bit representations.",
+        "problems": [
+          {"title":"Kefa and Dishes","link":"https://codeforces.com/problemset/problem/580/D"},
+          {"title":"Shuffling Songs","link":"https://codeforces.com/contest/1950/problem/G"},
+          {"title":"A Simple Task","link":"https://codeforces.com/contest/11/problem/D"},
+          {"title":"Team Building","link":"https://codeforces.com/contest/1316/problem/E"}
+
+        ],
+        "resources": [
+          {"title":"Dynamic Programming and Bit Masking | HackerEarth","link":"https://www.hackerearth.com/practice/algorithms/dynamic-programming/bit-masking/tutorial/"},
+          {"title":"Bitmask DP | USACO Guide","link":"https://usaco.guide/gold/dp-bitmasks?lang=cpp"},
+          {"title":"[Tutorial] Non-trivial DP Tricks and Techniques By zscoder","link":"https://codeforces.com/blog/entry/47764"}
+        ]
       },
       {
-        "name": "Prefix DP / Suffix DP",
-        "description": "Optimize from left/right ends for ranges.",
-        "problems": [],
-        "resources": []
+        "name": "Interval DP / Range DP / Matrix Chain Multiplication (MCM)",
+        "description": "Optimize problems with overlapping subproblems in ranges.",
+        "problems": [
+          {"title":"Queries for Number of Palindromes","link":"https://codeforces.com/contest/245/problem/H"},
+          {"title":"Zuma","link":"https://codeforces.com/problemset/problem/607/B"},
+          {"title":"Array Shrinking","link":"https://codeforces.com/contest/1312/problem/E"},
+          {"title":"The Sports Festival","link":"https://codeforces.com/problemset/problem/1509/C"},
+          {"title":"Clear the String","link":"https://codeforces.com/problemset/problem/1132/F"}
+
+        ],
+        "resources": [
+          {"title":"Range DP | USACO Guide","link":"https://usaco.guide/gold/dp-ranges?lang=cpp"},
+          {"title":"Matrix Chain Multiplication | DP-8 | Geeks for Geeks","link":"https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/"},
+          {"title":"Some Interval DP Problems and State Reduction By lelbaba","link":"https://codeforces.com/blog/entry/108850"}
+        ]
       }
     ]
   },
@@ -222,26 +421,68 @@
       {
         "name": "Graph Representation",
         "description": "Adjacency lists, matrices, edge lists.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Network Topology","link":"https://codeforces.com/problemset/problem/292/B?locale=en"},
+          {"title":"Road Construction","link":"https://codeforces.com/problemset/problem/330/B"}
+        ],
+        "resources": [
+          {"title":"A Gentle Introduction To Graph Theory | Vaidehi Joshi","link":"https://medium.com/basecs/a-gentle-introduction-to-graph-theory-77969829ead8"},
+          {"title":"Chapter 11 Basics of graphs | CPH","link":"https://usaco.guide/CPH.pdf#page=119"},
+          {"title":"Graph representation | CSAcademy","link":"https://csacademy.com/lesson/graph_representation"}
+        ]
       },
       {
         "name": "DFS & BFS",
         "description": "Traverse graphs systematically.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Kefa and Park","link":"https://codeforces.com/problemset/problem/580/C"},
+          {"title":"Transformation: from A to B","link":"https://codeforces.com/contest/727/problem/A"},
+          {"title":"Ring road","link":"https://codeforces.com/contest/24/problem/A"},
+          {"title":"Mail Stamps","link":"https://codeforces.com/contest/29/problem/C"},
+          {"title":"Maze","link":"https://codeforces.com/contest/378/problem/C"},
+          {"title":"Road Improvement","link":"https://codeforces.com/contest/638/problem/C"},
+          {"title":"Beautiful Graph","link":"https://codeforces.com/contest/1093/problem/D"},
+          {"title":"Graph Coloring","link":"https://codeforces.com/problemset/problem/2007/D"},
+          {"title":"King's Path","link":"https://codeforces.com/contest/242/problem/C"},
+          {"title":"Police Stations","link":"https://codeforces.com/contest/796/problem/D"},
+          {"title":"Nearest Excluded Points","link":"https://codeforces.com/contest/1651/problem/D"}
+        ],
+        "resources": [
+          {"title":"Depth First Search¶","link":"https://cp-algorithms.com/graph/depth-first-search.html"},
+          {"title":"Check whether a graph is bipartite | CP Algorithms","link":"https://cp-algorithms.com/graph/bipartite-check.html"},
+          {"title":"Depth First Search Algorithm | Graph Theory WilliamFiset","link":"https://www.youtube.com/watch?v=7fujbpJ0LB4&ab_channel=WilliamFiset"},
+          {"title":"Breadth-first search | CP Algorithms","link":"https://cp-algorithms.com/graph/breadth-first-search.html"},
+          {"title":"Breadth first search | CS Academy","link":"https://csacademy.com/lesson/breadth_first_search"}
+        ]
       },
       {
         "name": "Topological Sort",
         "description": "Sort DAGs, detect cycles.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Fox And Names","link":"https://codeforces.com/problemset/problem/510/C"},
+          {"title":"Chat Screenshots","link":"https://codeforces.com/problemset/problem/1931/F"},
+          {"title":"Naming Company","link":"https://codeforces.com/problemset/problem/794/C"}
+        ],
+        "resources": [
+          {"title":"Topological Sorting | CP Algorithms","link":"https://youkn0wwho.academy/topic-list/topological_sorting"},
+          {"title":"Topological Sort Algorithm | Graph Theory | WilliamFiset","link":"https://www.youtube.com/watch?v=eL-KzMXSXXI"},
+          {"title":"Topological Sorting | Geeks For Geeks","link":"https://www.geeksforgeeks.org/topological-sorting/"}
+        ]
       },
       {
-        "name": "Connected Components",
-        "description": "Identify clusters in graphs.",
-        "problems": [],
-        "resources": []
+        "name": "Strongly Connected Components",
+        "description": "Identify SCCs in directed graphs.",
+        "problems": [
+          {"title":"Checkposts","link":"https://codeforces.com/contest/427/problem/C"},
+          {"title":"Mr. Kitayuta's Technology","link":"https://codeforces.com/contest/505/problem/D"},
+          {"title":"Scheme","link":"https://codeforces.com/contest/22/problem/E"},
+          {"title":"Ralph and Mushrooms","link":"https://codeforces.com/contest/894/problem/E"},
+          {"title":"Catowice City","link":"https://codeforces.com/contest/1239/problem/D"}
+        ],
+        "resources": [
+          {"title":"Finding strongly connected components / Building condensation graph | CP Algorithms","link":"https://cp-algorithms.com/graph/strongly-connected-components.html#toc-tgt-5"},
+          {"title":"Strongly Connected Components | USACO Guide","link":"https://usaco.guide/adv/SCC?lang=cpp"}
+        ]
       }
     ]
   },
@@ -251,26 +492,66 @@
       {
         "name": "Segment Trees",
         "description": "Range queries with custom operations.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Enemy is weak","link":"https://codeforces.com/contest/61/problem/E"},
+          {"title":"Pashmak and Parmida's problem","link":"https://codeforces.com/contest/459/problem/D"},
+          {"title":"Distinct Characters Queries","link":"https://codeforces.com/problemset/problem/1234/D"},
+          {"title":"Xenia and Bit Operations","link":"https://codeforces.com/problemset/problem/339/D"},
+          {"title":"Sereja and Brackets","link":"https://codeforces.com/contest/380/problem/C"},
+          {"title":"Subsequences","link":"https://codeforces.com/contest/597/problem/C"},
+          {"title":"REQ","link":"https://codeforces.com/contest/594/problem/D"}
+        ],
+        "resources": [
+          {"title":"Simplest form of a Segment Tree and some variations | CP Algorithms","link":"https://cp-algorithms.com/data_structures/segment_tree.html"},
+          {"title":"Segment Trees | CS Academy","link":"https://csacademy.com/lesson/segment_trees"},
+          {"title":"Segment Tree Part 1 | CF EDU","link":"https://codeforces.com/edu/course/2/lesson/4"}
+        ]
       },
       {
         "name": "Fenwick Tree (BIT)",
         "description": "Compact prefix sum structure.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Tufurama","link":"https://codeforces.com/contest/961/problem/E"},
+          {"title":" Ball","link":"https://codeforces.com/contest/12/problem/D"},
+          {"title":"SUM and REPLACE","link":"https://codeforces.com/problemset/problem/920/F"}
+        ],
+        "resources": [
+          {"title":"Fenwick Tree | CP Algorithms","link":"https://cp-algorithms.com/data_structures/fenwick.html"},
+          {"title":"BINARY INDEXED TREES | Topcoder","link":"https://www.topcoder.com/community/data-science/data-science-tutorials/binary-indexed-trees/"}
+        ]
       },
       {
         "name": "Disjoint Set Union (DSU)",
         "description": "Union-find for connectivity queries.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Roads not only in Berland","link":"https://codeforces.com/contest/25/problem/D"},
+          {"title":"Quantity of Strings","link":"https://codeforces.com/contest/150/problem/B"},
+          {"title":"Two Sets","link":"https://codeforces.com/contest/468/problem/B"},
+          {"title":"Path Queries","link":"https://codeforces.com/contest/1213/problem/G"},
+          {"title":"MinOr Tree","link":"https://codeforces.com/contest/1624/problem/G"},
+          {"title":"Imbalance Value of a Tree","link":"https://codeforces.com/contest/915/problem/F"}
+          
+        ],
+        "resources": [
+          {"title":"Disjoint Set Union | CP Algorithms","link":"https://cp-algorithms.com/data_structures/disjoint_set_union.html"},
+          {"title":"Disjoint-set Data Structures | CS Academy","link":"https://csacademy.com/lesson/disjoint_data_sets"},
+          {"title":"[Tutorial] Proving the inverse Ackermann complexity of Union-Find By -is-this-fft-","link":"https://codeforces.com/blog/entry/98275"}
+        ]
       },
       {
         "name": "Sparse Tables",
         "description": "Static range minimum queries (RMQ) without updates.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Maximum modulo equality","link":"https://codeforces.com/contest/2050/problem/F"},
+          {"title":"Ant colony","link":"https://codeforces.com/contest/474/problem/F"},
+          {"title":"CGCDSSQ","link":"https://codeforces.com/contest/475/problem/D"},
+          {"title":"Array Stabilization (GCD version)","link":"https://codeforces.com/contest/1547/problem/F"},
+          {"title":"R2D2 and Droid Army","link":"https://codeforces.com/problemset/problem/514/D"}
+        ],
+        "resources": [
+          {"title":"Sparse Table | CP Algorithms","link":"https://cp-algorithms.com/data_structures/sparse-table.html"},
+          {"title":"Sparse Table Data Structure | WilliamFiset","link":"https://www.youtube.com/watch?v=uUatD9AudXo&ab_channel=WilliamFiset"}
+        ]
       }
     ]
   },
@@ -278,28 +559,38 @@
     "name": "Level 9: Dynamic Programming II",
     "topics": [
       {
-        "name": "2D DP",
-        "description": "Solve grid/matrix-based problems.",
-        "problems": [],
-        "resources": []
-      },
-      {
-        "name": "Digit DP",
-        "description": "Count digit-based properties efficiently.",
-        "problems": [],
-        "resources": []
-      },
-      {
-        "name": "Bitmask DP",
-        "description": "DP on subsets using bit representations.",
-        "problems": [],
-        "resources": []
+        "name": "Sum Over Subsets DP",
+        "description": "DP on subsets with sum properties.",
+        "problems": [
+          {"title":"Compatible Numbers","link":"https://codeforces.com/contest/165/problem/E"},
+          {"title":"Vowels","link":"https://codeforces.com/contest/383/problem/E"},
+          {"title":"Jzzhu and Numbers","link":"https://codeforces.com/contest/449/problem/D"},
+          {"title":"Sandy and Nuts","link":"https://codeforces.com/problemset/problem/599/E"}
+        ],
+        "resources": [
+          {"title":"Submask Enumeration | CP Algorithms","link":"https://cp-algorithms.com/algebra/all-submasks.html"},
+          {"title":"SOS Dynamic Programming [Tutorial] By usaxena95","link":"https://codeforces.com/blog/entry/45223"},
+          {"title":"SOS <> N Dimensional Prefix Sum | Errichto","link":"https://www.youtube.com/watch?v=Lpvsd8WpbWc&t=311s&ab_channel=ErrichtoHardAlgorithms"}
+        ]
       },
       {
         "name": "DP on Trees",
         "description": "Combine recursion and DP on tree structures.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Distance in Tree","link":"https://codeforces.com/contest/161/problem/D"},
+          {"title":"Journey","link":"https://codeforces.com/problemset/problem/839/C"},
+          {"title":"Appleman and Tree","link":"https://codeforces.com/contest/461/problem/B"},
+          {"title":"Parsa's Humongous Tree","link":"https://codeforces.com/problemset/problem/1528/A"},
+          {"title":"Tree Jumps","link":"https://codeforces.com/problemset/problem/2070/D"},
+          {"title":"Anton and Tree","link":"https://codeforces.com/problemset/problem/734/E"},
+          {"title":"Ralph and Mushrooms","link":"https://codeforces.com/contest/894/problem/E"},
+          {"title":"Nastia Plays with a Tree","link":"https://codeforces.com/contest/1521/problem/D"}
+        ],
+        "resources": [
+          {"title":"DP on Trees Tutorial By darkshadows","link":"https://codeforces.com/blog/entry/20935"},
+          {"title":"DP on Trees - Introduction | USACO Guide","link":"https://usaco.guide/gold/dp-trees?lang=cpp"},
+          {"title":"Dynamic Programming on Trees By kartik8800","link":"https://codeforces.com/blog/entry/79857"}
+        ]
       }
     ]
   },
@@ -309,26 +600,42 @@
       {
         "name": "Dijkstra & Shortest Paths",
         "description": "Efficient pathfinding with priority queues.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Dijkstra?","link":"https://codeforces.com/problemset/problem/20/C"},
+          {"title":"Rudolf and CodeVid-23","link":"https://codeforces.com/contest/1846/problem/G"},
+          {"title":"Bicycles","link":"https://codeforces.com/contest/1915/problem/G"},
+          {"title":"Rendez-vous de Marian et Robin","link":"https://codeforces.com/contest/2014/problem/E"},
+          {"title":"President and Roads","link":"https://codeforces.com/problemset/problem/567/E"},
+          {"title":"Reducing Delivery Cost","link":"https://codeforces.com/problemset/problem/1433/G"},
+          {"title":"Monsters","link":"https://codeforces.com/contest/1810/problem/E"}
+        ],
+        "resources": [
+          {"title":"Dijkstra Algorithm on dense graphs | CP Algorithms","link":"https://cp-algorithms.com/graph/dijkstra.html"},
+          {"title":"Dijkstra | USACO Guide","link":"https://usaco.guide/gold/shortest-paths?lang=cpp#dijkstra"},
+          {"title":"Dijkstra on sparse graphs | CP Algorithms","link":"https://cp-algorithms.com/graph/dijkstra_sparse.html"}
+        ]
       },
-      {
-        "name": "Bellman-Ford & Floyd-Warshall",
-        "description": "Handle negative weights and all-pairs paths.",
-        "problems": [],
-        "resources": []
-      },
+      
       {
         "name": "MST (Prim’s & Kruskal’s)",
         "description": "Connect all nodes with minimal total weight.",
-        "problems": [],
-        "resources": []
-      },
-      {
-        "name": "Bridges & Articulation Points",
-        "description": "Analyze connectivity robustness.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Flea","link":"https://codeforces.com/problemset/problem/32/C"},
+          {"title":"Igor In the Museum","link":"https://codeforces.com/contest/598/problem/D"},
+          {"title":"Design Tutorial: Inverse the Problem","link":"https://codeforces.com/contest/472/problem/D"},
+          {"title":"Hongcow Builds A Nation","link":"https://codeforces.com/problemset/problem/744/A"},
+          {"title":"MinOr Tree","link":"https://codeforces.com/contest/1624/problem/G"},
+          {"title":"Edges in MST","link":"https://codeforces.com/contest/160/problem/D"},
+          {"title":"Envy","link":"https://codeforces.com/contest/891/problem/C"}
+          
+
+        ],
+        "resources": [
+          {"title":"Minimum spanning tree - Prim's algorithm | CP Algorithms","link":"https://cp-algorithms.com/graph/mst_prim.html"},
+          {"title":"Minimum spanning tree - Kruskal's algorithm | CP Algorithms","link":"https://cp-algorithms.com/graph/mst_kruskal.html"},
+          {"title":"Minimum spanning tree - Kruskal with Disjoint Set Union | CP Algorithms","link":"https://cp-algorithms.com/graph/mst_kruskal_with_dsu.html"},
+          {"title":"Minimum Spanning Trees | USACO Guide","link":"https://usaco.guide/gold/mst?lang=cpp"}
+        ]
       }
     ]
   },
@@ -336,58 +643,65 @@
     "name": "Level 11: Advanced Algorithms",
     "topics": [
       {
-        "name": "Trie & String Matching (KMP, Z)",
+        "name": "String Matching (KMP, Z)",
         "description": "Efficient substring and pattern matching.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"MUH and Cube Walls","link":"https://codeforces.com/problemset/problem/471/D"},
+          {"title":"War of the Corporations","link":"https://codeforces.com/contest/625/problem/B"},
+          {"title":"Message Transmission Error (hard version)","link":"https://codeforces.com/contest/2010/problem/C2"},
+          {"title":"Anthem of Berland","link":"https://codeforces.com/contest/808/problem/G"},
+          {"title":"Lucky Common Subsequence","link":"https://codeforces.com/problemset/problem/346/B"},
+          {"title":"Prefixes and Suffixes","link":"https://codeforces.com/problemset/problem/432/D"},
+          {"title":"String Transformation","link":"https://codeforces.com/problemset/problem/119/D"},
+          {"title":"Division + LCP (hard version)","link":"https://codeforces.com/problemset/problem/1968/G2"}
+        ],
+        "resources": [
+          {"title":"Prefix function. Knuth–Morris–Pratt algorithm | CP Algorithms","link":"https://cp-algorithms.com/string/prefix-function.html"},
+          {"title":"(Tutorial) Prefix Function + Pattern Matching (supposedly, KMP) | galencolin","link":"https://discuss.codechef.com/t/tutorial-prefix-function-pattern-matching-supposedly-kmp/67531"},
+          {"title":"Z-function and its calculation | CP Algorithms","link":"https://cp-algorithms.com/string/z-function.html"}
+        ]
       },
-      {
-        "name": "Union by Rank + Path Compression",
-        "description": "Optimize DSU for large graphs.",
-        "problems": [],
-        "resources": []
-      },
+      
       {
         "name": "Binary Lifting & LCA",
         "description": "Find ancestor nodes in trees.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Tree Queries","link":"https://codeforces.com/contest/1328/problem/E"},
+          {"title":"Misha, Grisha and Underground","link":"https://codeforces.com/contest/832/problem/D"},
+          {"title":"Passable Paths (hard version)","link":"https://codeforces.com/contest/1702/problem/G2"},
+          {"title":"Lynyrd Skynyrd","link":"https://codeforces.com/contest/1142/problem/B"},
+          {"title":"Blood Cousins","link":"https://codeforces.com/contest/208/problem/E"},
+          {"title":"A and B and Lecture Rooms","link":"https://codeforces.com/contest/519/problem/E"},
+          {"title":"Omsk Metro (hard version)","link":"https://codeforces.com/contest/1843/problem/F2"}
+        ],
+        "resources": [
+          {"title":"Binary Lifting (Kth Ancestor of a Tree Node) | Errichto","link":"https://www.youtube.com/watch?v=oib-XsjFa-M&ab_channel=ErrichtoAlgorithms"},
+          {"title":"LCA – Lowest Common Ancestor | Errichto","link":"https://www.youtube.com/watch?v=dOAxrhAUIhA&ab_channel=ErrichtoAlgorithms"},
+          {"title":"Lowest Common Ancestor - Binary Lifting | CP Algorithms","link":"https://cp-algorithms.com/graph/lca_binary_lifting.html"},
+          {"title":"Binary Jumping and LCA | USACO Guide","link":"https://usaco.guide/plat/binary-jump?lang=cpp"}
+        ]
       },
       {
         "name": "Mo’s Algorithm",
         "description": "Query-heavy problems on static arrays.",
-        "problems": [],
-        "resources": []
-      }
-    ]
-  },
-  {
-    "name": "Level 12: Special Topics (Optional/Expert)",
-    "topics": [
-      {
-        "name": "Geometry",
-        "description": "Computational geometry basics.",
-        "problems": [],
-        "resources": []
-      },
-      {
-        "name": "Number Theory II",
-        "description": "Advanced factorization, CRT, primality tests.",
-        "problems": [],
-        "resources": []
-      },
-      {
-        "name": "Game Theory",
-        "description": "Sprague-Grundy theorem, impartial games.",
-        "problems": [],
-        "resources": []
-      },
-      {
-        "name": "Advanced Graph Algorithms",
-        "description": "Max flow, min cut, network flows.",
-        "problems": [],
-        "resources": []
+        "problems": [
+          {"title":"Powerful array","link":"https://codeforces.com/contest/86/problem/D"},
+          {"title":"XOR and Favorite Number","link":"https://codeforces.com/contest/617/problem/E"},
+          {"title":"Robin Hood Archery","link":"https://codeforces.com/contest/2014/problem/H"},
+          {"title":"Tree and Queries","link":"https://codeforces.com/contest/375/problem/D"},
+          {"title":"Destiny","link":"https://codeforces.com/contest/840/problem/D"},
+          {"title":"Ann and Books","link":"https://codeforces.com/contest/877/problem/F"}
+          
+        ],
+        "resources": [
+          {"title":"Mo's Algorithm | CP Algorithms","link":"https://cp-algorithms.com/data_structures/sqrt_decomposition.html#mos-algorithm"},
+          {"title":"Mo's algorithm | Mike Koltsov","link":"https://www.hackerearth.com/practice/notes/mos-algorithm/"},
+          {"title":"[Tutorial] Square root decomposition and applications | box","link":"https://codeforces.com/blog/entry/83248"},
+          {"title":"Mo's Algorithm | Errichto","link":"https://www.youtube.com/watch?v=BJhzd_VG61k&ab_channel=ErrichtoHardAlgorithms"}
+
+        ]
       }
     ]
   }
+  
 ]

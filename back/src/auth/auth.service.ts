@@ -12,6 +12,8 @@ import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 import { UserLoginDto } from './dto/user-login.dto';
 import { UserRegisterDto } from './dto/user-register.dto';
+import axios from 'axios';
+import { BadRequestException } from '@nestjs/common';
 
 
 
@@ -34,21 +36,36 @@ export class AuthService {
   ) {}
 
   async register(registerAuthDto: UserRegisterDto): Promise<void> {
-    const { username, password, email } = registerAuthDto;
+    const { username, password, email,codeforcesHandle } = registerAuthDto;
+
+
+    if (codeforcesHandle) {
+      try {
+        const response = await axios.get(`https://codeforces.com/api/user.info?handles=${codeforcesHandle}`);
+        if (response.data.status !== 'OK') {
+          throw new BadRequestException('Invalid Codeforces handle');
+        }
+      } catch (err) {
+        throw new BadRequestException('Invalid Codeforces handle');
+      }
+    }
 
     const user = new User();
     user.username = username;
     user.email = email;
     user.salt = await bcrypt.genSalt();
     user.password = await this.hashPassword(password, user.salt!);
-
+    user.codeforcesHandle = codeforcesHandle;
+    user.xp = 0; 
+    user.level = 1;
     try {
       await this.userRepository.save(user);
     } catch (error) {
       if (error.code === '23505') {
         throw new ConflictException('Username already taken');
       } else {
-        throw new InternalServerErrorException();
+        throw new InternalServerErrorException(error.message);
+
       }
     }
   }
