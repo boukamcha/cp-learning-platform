@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { config } from 'dotenv';
 import { RoadmapModule } from './roadmap/roadmap.module';
 import { UserProgressModule } from './progress/progress.module';
+import { RecommendationModule } from './recommendation/recommendation.module';
 config();
 
 
@@ -26,6 +27,7 @@ config();
     AuthModule,
     RoadmapModule,
     UserProgressModule,
+    RecommendationModule,
   ],
   controllers: [AppController],
   providers: [AppService],

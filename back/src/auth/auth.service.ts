@@ -37,7 +37,7 @@ export class AuthService {
 
   async register(registerAuthDto: UserRegisterDto): Promise<void> {
     const { username, password, email,codeforcesHandle } = registerAuthDto;
-
+    let rating=800;
 
     if (codeforcesHandle) {
       try {
@@ -45,6 +45,8 @@ export class AuthService {
         if (response.data.status !== 'OK') {
           throw new BadRequestException('Invalid Codeforces handle');
         }
+        const userInfo = response.data.result[0]; // user info is in result[0]
+        rating = userInfo.rating || 800; // Default to 800 if unrate
       } catch (err) {
         throw new BadRequestException('Invalid Codeforces handle');
       }
@@ -58,6 +60,7 @@ export class AuthService {
     user.codeforcesHandle = codeforcesHandle;
     user.xp = 0; 
     user.level = 1;
+    user.rating = rating; 
     try {
       await this.userRepository.save(user);
     } catch (error) {

@@ -33,6 +33,10 @@ export class User {
   @Column()
   level: number; 
 
+
+  @Column()
+  rating: number; 
+
   @OneToMany(() => UserCompletedProblem, ucp => ucp.user)
   completedProblems: UserCompletedProblem[];
 
