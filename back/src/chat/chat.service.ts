@@ -12,7 +12,7 @@ export class ChatService {
   private readonly logger = new Logger(ChatService.name);
   private readonly GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
   private readonly apiKey = process.env.GROQ_API_KEY;
-  private conversationHistory = new Map<string, Message[]>(); // Explicit type
+  private conversationHistory = new Map<string, Message[]>();
 
   constructor(private readonly http: HttpService) {}
 
@@ -63,8 +63,8 @@ export class ChatService {
 
   async chat(handle: string, userMessage: string) {
     try {
+
       let conversation = this.conversationHistory.get(handle);
-      
       if (!conversation) {
         conversation = await this.initConversation(handle);
       }

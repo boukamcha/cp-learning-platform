@@ -9,6 +9,7 @@ import { UserProgressModule } from './progress/progress.module';
 import { RecommendationModule } from './recommendation/recommendation.module';
 import { ChatModule } from './chat/chat.module';
 import { HttpModule, HttpService } from '@nestjs/axios';
+import { User } from './auth/entities/user.entity';
 
 config();
 
