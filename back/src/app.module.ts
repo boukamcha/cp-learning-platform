@@ -8,11 +8,14 @@ import { RoadmapModule } from './roadmap/roadmap.module';
 import { UserProgressModule } from './progress/progress.module';
 import { RecommendationModule } from './recommendation/recommendation.module';
 import { ChatModule } from './chat/chat.module';
+import { HttpModule, HttpService } from '@nestjs/axios';
+
 config();
 
 
 @Module({
   imports: [
+    HttpModule,
     AuthModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
