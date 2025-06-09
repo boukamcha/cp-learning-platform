@@ -23,10 +23,9 @@ export default function ProfilePage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
   const [profileData, setProfileData] = useState({
-    firstName: "John",
-    lastName: "Doe",
-    email: "john@example.com",
-    codeforcesHandle: "john_doe_cf",
+    username: "",
+    email: "",
+    codeforcesHandle: "",
   })
 
   const [passwordData, setPasswordData] = useState({
@@ -129,28 +128,18 @@ export default function ProfilePage() {
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleProfileUpdate} className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="firstName">First Name</Label>
+                      <Label htmlFor="username">Username</Label>
                       <Input
                         id="firstName"
-                        value={profileData.firstName}
-                        onChange={(e) => setProfileData((prev) => ({ ...prev, firstName: e.target.value }))}
+                        value={profileData.username}
+                        onChange={(e) => setProfileData((prev) => ({ ...prev, username: e.target.value }))}
                         disabled={isLoading}
                         required
                       />
                     </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name</Label>
-                      <Input
-                        id="lastName"
-                        value={profileData.lastName}
-                        onChange={(e) => setProfileData((prev) => ({ ...prev, lastName: e.target.value }))}
-                        disabled={isLoading}
-                        required
-                      />
-                    </div>
-                  </div>
+                    
+                  
 
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Address</Label>

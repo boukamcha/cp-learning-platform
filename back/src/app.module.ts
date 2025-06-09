@@ -7,6 +7,7 @@ import { config } from 'dotenv';
 import { RoadmapModule } from './roadmap/roadmap.module';
 import { UserProgressModule } from './progress/progress.module';
 import { RecommendationModule } from './recommendation/recommendation.module';
+import { ChatModule } from './chat/chat.module';
 config();
 
 
@@ -28,6 +29,7 @@ config();
     RoadmapModule,
     UserProgressModule,
     RecommendationModule,
+    ChatModule,
   ],
   controllers: [AppController],
   providers: [AppService],
