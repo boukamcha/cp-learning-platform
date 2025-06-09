@@ -22,8 +22,7 @@ export default function SignupPage() {
   const [error, setError] = useState("")
   const [step, setStep] = useState(1)
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
+    username:"",
     email: "",
     password: "",
     confirmPassword: "",
@@ -44,50 +43,65 @@ export default function SignupPage() {
   const passwordsMatch = formData.password === formData.confirmPassword && formData.confirmPassword.length > 0
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  e.preventDefault();
 
-    if (step === 1) {
-      // Validate step 1
-      if (!formData.firstName || !formData.lastName || !formData.email || !formData.codeforcesHandle) {
-        setError("Please fill in all required fields")
-        return
-      }
-      setStep(2)
-      setError("")
-      return
+  if (step === 1) {
+    if (!formData.username|| !formData.email || !formData.codeforcesHandle) {
+      setError("Please fill in all required fields");
+      return;
     }
-
-    // Final submission
-    if (passwordStrength < 4) {
-      setError("Password doesn't meet security requirements")
-      return
-    }
-
-    if (!passwordsMatch) {
-      setError("Passwords don't match")
-      return
-    }
-
-    if (!formData.agreeToTerms) {
-      setError("Please agree to the Terms of Service")
-      return
-    }
-
-    setIsLoading(true)
-    setError("")
-
-    // Simulate API call
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 2000))
-      // Redirect to dashboard on success
-      window.location.href = "/onboarding"
-    } catch (err) {
-      setError("Something went wrong. Please try again.")
-    } finally {
-      setIsLoading(false)
-    }
+    setStep(2);
+    setError("");
+    return;
   }
 
+  if (passwordStrength < 4) {
+    setError("Password doesn't meet security requirements");
+    return;
+  }
+
+  if (!passwordsMatch) {
+    setError("Passwords don't match");
+    return;
+  }
+
+  if (!formData.agreeToTerms) {
+    setError("Please agree to the Terms of Service");
+    return;
+  }
+
+  setIsLoading(true);
+  setError("");
+  console.log("Submitting form data:", formData);
+
+  try {
+    const response = await fetch("http://localhost:3000/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: formData.username,
+        email: formData.email,
+        password: formData.password,
+        codeforcesHandle: formData.codeforcesHandle,
+      }),
+    });
+
+    
+
+    if (!response.ok) {
+      const data = await response.json();
+      setError(data.error || "Something went wrong. Please try again.");
+      return;
+    }
+
+    // Redirect to onboarding or dashboard on success
+    window.location.href = "/auth/login";
+  } catch (err) {
+    setError("Something went wrong. Please try again.");
+  } finally {
+    setIsLoading(false);
+  }
+};
   const handleInputChange = (field: string, value: string | boolean) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
     if (error) setError("")
@@ -182,30 +196,19 @@ export default function SignupPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               {step === 1 ? (
                 <>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="space-y-2">
-                      <Label htmlFor="firstName">First Name</Label>
+                  
+                  <div className="space-y-2">
+                      <Label htmlFor="username">Username</Label>
                       <Input
-                        id="firstName"
-                        placeholder="John"
-                        value={formData.firstName}
-                        onChange={(e) => handleInputChange("firstName", e.target.value)}
-                        disabled={isLoading}
-                        required
+                          id="username"
+                          placeholder="johndoe"
+                          value={formData.username}
+                          onChange={(e) => handleInputChange("username", e.target.value)}
+                          disabled={isLoading}
+                          required
                       />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name</Label>
-                      <Input
-                        id="lastName"
-                        placeholder="Doe"
-                        value={formData.lastName}
-                        onChange={(e) => handleInputChange("lastName", e.target.value)}
-                        disabled={isLoading}
-                        required
-                      />
-                    </div>
                   </div>
+                  
 
                   <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>

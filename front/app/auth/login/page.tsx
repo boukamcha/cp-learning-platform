@@ -19,33 +19,47 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
   const [formData, setFormData] = useState({
-    email: "",
+    username: "",
     password: "",
     rememberMe: false,
   })
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
-    setError("")
+  // Replace the existing handleSubmit function with this:
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault()
+  setIsLoading(true)
+  setError("")
 
-    // Simulate API call
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1500))
+  try {
+    const response = await fetch("http://localhost:3000/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: formData.username,
+        password: formData.password,
+      }),
+      credentials: 'include'
+    });
 
-      // Simulate validation
-      if (formData.email === "demo@example.com" && formData.password === "password") {
-        // Redirect to dashboard on success
-        window.location.href = "/"
-      } else {
-        setError("Invalid email or password. Try demo@example.com / password")
-      }
-    } catch (err) {
-      setError("Something went wrong. Please try again.")
-    } finally {
-      setIsLoading(false)
+    if (!response.ok) {
+      const data = await response.json();
+      setError(data.error || "Invalid credentials");
+      return;
     }
+    
+
+    
+    // Store the token in localStorage
+
+    // Redirect to dashboard on success
+    window.location.href = "/";
+  } catch (err) {
+    setError("An error occurred while logging in. Please try again later.")
+    console.error("Login error:", err)
+  } finally {
+    setIsLoading(false)
   }
+}
 
   const handleInputChange = (field: string, value: string | boolean) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
@@ -108,23 +122,16 @@ export default function LoginPage() {
               </Alert>
             )}
 
-            {/* Demo Credentials */}
-            <Alert>
-              <AlertDescription>
-                <strong>Demo credentials:</strong> demo@example.com / password
-              </AlertDescription>
-            </Alert>
-
             {/* Login Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="username">Username</Label>
                 <Input
-                  id="email"
-                  type="email"
-                  placeholder="Enter your email"
-                  value={formData.email}
-                  onChange={(e) => handleInputChange("email", e.target.value)}
+                  id="username"
+                  type="text"
+                  placeholder="Enter your username"
+                  value={formData.username}
+                  onChange={(e) => handleInputChange("username", e.target.value)}
                   disabled={isLoading}
                   required
                 />

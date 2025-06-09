@@ -16,6 +16,7 @@ import {
   Rocket,
   ExternalLink,
   X,
+  RefreshCw,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -24,66 +25,127 @@ import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { cpRoadmap, type Topic } from "@/data/roadmap"
+
+// TODO: Replace with your backend data structure
+interface Topic {
+  id: string
+  title: string
+  description: string
+  level: number
+  levelTitle: string
+  estimatedHours: number
+  problems: Problem[]
+  resources: Resource[]
+  progress: number // 0-100
+  isCompleted: boolean
+  isUnlocked: boolean
+}
+
+interface Problem {
+  id: string
+  title: string
+  platform: string
+  difficulty: string
+  url: string
+  isCompleted: boolean
+}
+
+interface Resource {
+  title: string
+  type: string
+  url: string
+}
+
+interface RoadmapLevel {
+  level: number
+  title: string
+  description: string
+  emoji: string
+  topics: Topic[]
+}
 
 export default function RoadmapPage() {
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null)
   const [animatedNodes, setAnimatedNodes] = useState<Set<string>>(new Set())
-  const [completedProblems, setCompletedProblems] = useState<Record<string, boolean>>({})
+  const [roadmapData, setRoadmapData] = useState<RoadmapLevel[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [isSyncing, setIsSyncing] = useState(false)
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
 
   useEffect(() => {
-    // Load saved progress
-    const savedProgress = localStorage.getItem("roadmap-progress")
-    if (savedProgress) {
-      setCompletedProblems(JSON.parse(savedProgress))
+  fetchRoadmapData()
+
+  const handleMouseMove = (e: MouseEvent) => {
+    setMousePosition({
+      x: (e.clientX / window.innerWidth) * 100,
+      y: (e.clientY / window.innerHeight) * 100,
+    })
+  }
+
+  window.addEventListener("mousemove", handleMouseMove)
+  return () => {
+    window.removeEventListener("mousemove", handleMouseMove)
+  }
+}, [])
+
+  const fetchRoadmapData = async () => {
+  try {
+    setIsLoading(true)
+    const response = await fetch("http://localhost:3000/roadmap", {
+      credentials: 'include',
+    })
+    console.log(response)
+    if (!response.ok) {
+      throw new Error('Failed to fetch roadmap data')
     }
 
-    // Animate nodes on load
-    const timer = setTimeout(() => {
-      cpRoadmap.forEach((level, levelIndex) => {
+    const  data = await response.json()
+    setRoadmapData(data)
+
+    setTimeout(() => {
+      data.forEach((level, levelIndex) => {
         level.topics.forEach((topic, topicIndex) => {
-          setTimeout(
-            () => {
-              setAnimatedNodes((prev) => new Set([...prev, topic.id]))
-            },
-            levelIndex * 500 + topicIndex * 200,
-          )
+          setTimeout(() => {
+            setAnimatedNodes((prev) => new Set([...prev, topic.id]))
+          }, levelIndex * 500 + topicIndex * 200)
         })
       })
     }, 1000)
-
-    // Mouse tracking for parallax effect
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth) * 100,
-        y: (e.clientY / window.innerHeight) * 100,
-      })
-    }
-
-    window.addEventListener("mousemove", handleMouseMove)
-    return () => {
-      clearTimeout(timer)
-      window.removeEventListener("mousemove", handleMouseMove)
-    }
-  }, [])
-
-  const getTopicProgress = (topic: Topic) => {
-    const totalProblems = topic.problems.length
-    if (totalProblems === 0) return 0
-    const completed = topic.problems.filter((problem) => completedProblems[problem.id]).length
-    return (completed / totalProblems) * 100
+  } catch (error) {
+    console.error("Failed to fetch roadmap data:", error)
+  } finally {
+    setIsLoading(false)
   }
+}
 
-  const getLevelProgress = (level: number) => {
-    const levelTopics = cpRoadmap.find((l) => l.level === level)?.topics || []
-    const totalProblems = levelTopics.reduce((sum, topic) => sum + topic.problems.length, 0)
-    if (totalProblems === 0) return 0
-    const completed = levelTopics.reduce(
-      (sum, topic) => sum + topic.problems.filter((problem) => completedProblems[problem.id]).length,
-      0,
-    )
-    return (completed / totalProblems) * 100
+  const syncWithCodeforces = async () => {
+    try {
+      setIsSyncing(true)
+
+      
+      const response = await fetch("http://localhost:3000/progress/sync-codeforces", {
+        method: "POST",
+        credentials: 'include',
+      })
+      const result = await response.json()
+      console.log("Sync result:", result)
+      //
+      // Expected response:
+      // {
+      //   success: boolean,
+      //   message: string,
+      //   updatedProblems: number,
+      //   newXp: number
+      // }
+      //
+      if (result.success) {
+         await fetchRoadmapData()
+      }
+    } catch (error) {
+      console.error("Sync failed:", error)
+    } finally {
+      setIsSyncing(false)
+    }
   }
 
   const getDifficultyColor = (difficulty: string) => {
@@ -123,11 +185,26 @@ export default function RoadmapPage() {
     return "shadow-[0_0_10px_rgba(148,163,184,0.2)]"
   }
 
-  const totalSolvedProblems = Object.values(completedProblems).filter(Boolean).length
-  const totalProblems = cpRoadmap.reduce(
+  const totalSolvedProblems = roadmapData.reduce(
+    (sum, level) =>
+      sum + level.topics.reduce((sum, topic) => sum + topic.problems.filter((p) => p.isCompleted).length, 0),
+    0,
+  )
+  const totalProblems = roadmapData.reduce(
     (sum, level) => sum + level.topics.reduce((sum, topic) => sum + topic.problems.length, 0),
     0,
   )
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
+        <div className="text-white text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-4"></div>
+          <p>Loading your learning journey...</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <>
@@ -179,7 +256,7 @@ export default function RoadmapPage() {
               <Link href="/">
                 <Button variant="ghost" size="sm" className="text-slate-300 hover:text-white hover:bg-slate-800">
                   <ArrowLeft className="mr-2 h-4 w-4" />
-                  Back to Base
+                  Back to Dashboard
                 </Button>
               </Link>
               <div>
@@ -191,6 +268,23 @@ export default function RoadmapPage() {
               </div>
             </div>
             <div className="flex items-center gap-4">
+              <Button
+                onClick={syncWithCodeforces}
+                disabled={isSyncing}
+                className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white"
+              >
+                {isSyncing ? (
+                  <>
+                    <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
+                    Syncing...
+                  </>
+                ) : (
+                  <>
+                    <RefreshCw className="mr-2 h-4 w-4" />
+                    Sync Progress
+                  </>
+                )}
+              </Button>
               <div className="text-right">
                 <div className="text-sm font-medium text-slate-300">Mission Progress</div>
                 <div className="text-xs text-slate-400">
@@ -233,19 +327,19 @@ export default function RoadmapPage() {
                 </div>
                 <div className="flex items-center gap-2 p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
                   <Check className="h-4 w-4 text-blue-400" />
-                  <span className="text-sm text-slate-300">Progress Tracking</span>
+                  <span className="text-sm text-slate-300">Auto-Synced</span>
                 </div>
               </div>
               <p className="text-sm text-slate-400">
-                Navigate through cosmic levels to master the art of competitive programming. Click on any topic to
-                explore challenges and resources.
+                Navigate through cosmic levels to master competitive programming. Progress automatically syncs with your
+                Codeforces submissions.
               </p>
             </CardContent>
           </Card>
 
           {/* Space Levels */}
           <div className="space-y-32">
-            {cpRoadmap.map((level, levelIndex) => (
+            {roadmapData.map((level, levelIndex) => (
               <div key={level.level} className="relative">
                 {/* Level Header */}
                 <div className="flex items-center justify-center mb-16 relative z-10">
@@ -261,133 +355,119 @@ export default function RoadmapPage() {
                         </h2>
                         <p className="text-sm text-slate-300">{level.description}</p>
                       </div>
-                      <div className="flex items-center gap-3">
-                        <div className="text-right">
-                          <div className="text-sm font-medium text-slate-300">Sector Progress</div>
-                          <div className="text-xs text-slate-400">
-                            {Math.round(getLevelProgress(level.level))}% explored
-                          </div>
-                        </div>
-                        <div className="relative">
-                          <Progress value={getLevelProgress(level.level)} className="w-24 h-2 bg-slate-700" />
-                          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full opacity-60 animate-pulse" />
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>
 
                 {/* Topics Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-12 lg:gap-16">
-                  {level.topics.map((topic, topicIndex) => {
-                    const progress = getTopicProgress(topic)
+                  {level.topics.map((topic, topicIndex) => (
+                    <div
+                      key={topic.id}
+                      className={cn(
+                        "transition-all duration-1000 transform",
+                        animatedNodes.has(topic.id)
+                          ? "translate-y-0 opacity-100 scale-100"
+                          : "translate-y-16 opacity-0 scale-75",
+                      )}
+                      style={{
+                        transitionDelay: `${topicIndex * 200}ms`,
+                      }}
+                    >
+                      <div className="relative group">
+                        {/* Planet Glow */}
+                        <div
+                          className={cn(
+                            "absolute inset-0 rounded-2xl blur-xl transition-all duration-500",
+                            getTopicGlow(topic.progress),
+                          )}
+                        />
 
-                    return (
-                      <div
-                        key={topic.id}
-                        className={cn(
-                          "transition-all duration-1000 transform",
-                          animatedNodes.has(topic.id)
-                            ? "translate-y-0 opacity-100 scale-100"
-                            : "translate-y-16 opacity-0 scale-75",
-                        )}
-                        style={{
-                          transitionDelay: `${topicIndex * 200}ms`,
-                        }}
-                      >
-                        <div className="relative group">
-                          {/* Planet Glow */}
-                          <div
-                            className={cn(
-                              "absolute inset-0 rounded-2xl blur-xl transition-all duration-500",
-                              getTopicGlow(progress),
-                            )}
-                          />
-
-                          {/* Planet Surface */}
-                          <Card
-                            className={cn(
-                              "relative w-full cursor-pointer transition-all duration-500 hover:scale-105 border-slate-600/50 backdrop-blur-xl",
-                              progress === 100
-                                ? "bg-gradient-to-br from-green-900/50 to-emerald-800/50 border-green-500/50"
-                                : progress > 50
-                                  ? "bg-gradient-to-br from-blue-900/50 to-cyan-800/50 border-blue-500/50"
-                                  : progress > 0
-                                    ? "bg-gradient-to-br from-purple-900/50 to-violet-800/50 border-purple-500/50"
-                                    : "bg-gradient-to-br from-slate-900/50 to-slate-800/50 border-slate-600/50",
-                              "hover:shadow-2xl group-hover:shadow-[0_0_50px_rgba(59,130,246,0.5)]",
-                            )}
-                            onClick={() => {
-                              console.log("Clicked topic:", topic.title)
+                        {/* Planet Surface */}
+                        <Card
+                          className={cn(
+                            "relative w-full cursor-pointer transition-all duration-500 hover:scale-105 border-slate-600/50 backdrop-blur-xl",
+                            topic.progress === 100
+                              ? "bg-gradient-to-br from-green-900/50 to-emerald-800/50 border-green-500/50"
+                              : topic.progress > 50
+                                ? "bg-gradient-to-br from-blue-900/50 to-cyan-800/50 border-blue-500/50"
+                                : topic.progress > 0
+                                  ? "bg-gradient-to-br from-purple-900/50 to-violet-800/50 border-purple-500/50"
+                                  : "bg-gradient-to-br from-slate-900/50 to-slate-800/50 border-slate-600/50",
+                            "hover:shadow-2xl group-hover:shadow-[0_0_50px_rgba(59,130,246,0.5)]",
+                            !topic.isUnlocked && "opacity-50 cursor-not-allowed",
+                          )}
+                          onClick={() => {
+                            if (topic.isUnlocked) {
                               setSelectedTopic(topic)
-                            }}
-                          >
-                            <CardHeader className="pb-2">
-                              <CardTitle className="text-lg text-white flex items-center gap-2">
-                                {progress === 100 && <CheckCircle2 className="h-5 w-5 text-green-400" />}
-                                {progress > 0 && progress < 100 && (
-                                  <Circle className="h-5 w-5 text-blue-400 animate-pulse" />
-                                )}
-                                {progress === 0 && <Circle className="h-5 w-5 text-slate-400" />}
-                                {topic.title}
-                              </CardTitle>
-                              <CardDescription className="line-clamp-2 text-slate-300">
-                                {topic.description}
-                              </CardDescription>
-                            </CardHeader>
-                            <CardContent className="pb-2">
-                              <div className="flex items-center justify-between text-sm mb-3 text-slate-400">
-                                <div className="flex items-center gap-1">
-                                  <Clock className="h-3 w-3 text-cyan-400" />
-                                  <span>{topic.estimatedHours}h</span>
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <BookOpen className="h-3 w-3 text-purple-400" />
-                                  <span>{topic.resources.length}</span>
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <Zap className="h-3 w-3 text-amber-400" />
-                                  <span>{topic.problems.length}</span>
-                                </div>
+                            }
+                          }}
+                        >
+                          <CardHeader className="pb-2">
+                            <CardTitle className="text-lg text-white flex items-center gap-2">
+                              {topic.isCompleted && <CheckCircle2 className="h-5 w-5 text-green-400" />}
+                              {topic.progress > 0 && !topic.isCompleted && (
+                                <Circle className="h-5 w-5 text-blue-400 animate-pulse" />
+                              )}
+                              {topic.progress === 0 && <Circle className="h-5 w-5 text-slate-400" />}
+                              {topic.title}
+                            </CardTitle>
+                            <CardDescription className="line-clamp-2 text-slate-300">
+                              {topic.description}
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent className="pb-2">
+                            <div className="flex items-center justify-between text-sm mb-3 text-slate-400">
+                              <div className="flex items-center gap-1">
+                                <Clock className="h-3 w-3 text-cyan-400" />
+                                <span>{topic.estimatedHours}h</span>
                               </div>
-                              <div className="relative">
-                                <Progress value={progress} className="h-2 bg-slate-700" />
-                                <div
-                                  className="absolute inset-0 rounded-full opacity-60 animate-pulse"
-                                  style={{
-                                    background:
-                                      progress === 100
-                                        ? "linear-gradient(to right, #10b981, #059669)"
-                                        : progress > 50
-                                          ? "linear-gradient(to right, #3b82f6, #1d4ed8)"
-                                          : "linear-gradient(to right, #8b5cf6, #7c3aed)",
-                                  }}
-                                />
+                              <div className="flex items-center gap-1">
+                                <BookOpen className="h-3 w-3 text-purple-400" />
+                                <span>{topic.resources.length}</span>
                               </div>
-                            </CardContent>
-                            <CardFooter>
-                              <div className="flex items-center justify-between w-full text-slate-300">
-                                <div className="text-xs">{Math.round(progress)}% mastered</div>
-                                <Star
-                                  className={cn("h-4 w-4", progress === 100 ? "text-yellow-400" : "text-slate-500")}
-                                />
+                              <div className="flex items-center gap-1">
+                                <Zap className="h-3 w-3 text-amber-400" />
+                                <span>{topic.problems.length}</span>
                               </div>
-                            </CardFooter>
+                            </div>
+                            <div className="relative">
+                              <Progress value={topic.progress} className="h-2 bg-slate-700" />
+                              <div
+                                className="absolute inset-0 rounded-full opacity-60 animate-pulse"
+                                style={{
+                                  background:
+                                    topic.progress === 100
+                                      ? "linear-gradient(to right, #10b981, #059669)"
+                                      : topic.progress > 50
+                                        ? "linear-gradient(to right, #3b82f6, #1d4ed8)"
+                                        : "linear-gradient(to right, #8b5cf6, #7c3aed)",
+                                }}
+                              />
+                            </div>
+                          </CardContent>
+                          <CardFooter>
+                            <div className="flex items-center justify-between w-full text-slate-300">
+                              <div className="text-xs">{Math.round(topic.progress)}% mastered</div>
+                              <Star
+                                className={cn("h-4 w-4", topic.isCompleted ? "text-yellow-400" : "text-slate-500")}
+                              />
+                            </div>
+                          </CardFooter>
 
-                            {/* Orbital Rings */}
-                            <div
-                              className="absolute inset-0 rounded-2xl border border-slate-500/20 animate-spin"
-                              style={{ animationDuration: "20s" }}
-                            />
-                            <div
-                              className="absolute inset-2 rounded-2xl border border-slate-400/10 animate-spin"
-                              style={{ animationDuration: "15s", animationDirection: "reverse" }}
-                            />
-                          </Card>
-                        </div>
+                          {/* Orbital Rings */}
+                          <div
+                            className="absolute inset-0 rounded-2xl border border-slate-500/20 animate-spin"
+                            style={{ animationDuration: "20s" }}
+                          />
+                          <div
+                            className="absolute inset-2 rounded-2xl border border-slate-400/10 animate-spin"
+                            style={{ animationDuration: "15s", animationDirection: "reverse" }}
+                          />
+                        </Card>
                       </div>
-                    )
-                  })}
+                    </div>
+                  ))}
                 </div>
               </div>
             ))}
@@ -395,7 +475,7 @@ export default function RoadmapPage() {
         </div>
       </div>
 
-      {/* Modal Portal */}
+      {/* Topic Detail Modal */}
       {selectedTopic && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
           <div className="max-h-[90vh] w-full max-w-4xl overflow-auto rounded-2xl bg-slate-900 shadow-2xl border border-slate-600/50">
@@ -453,7 +533,7 @@ export default function RoadmapPage() {
                   <div className="mb-4 flex items-center justify-between">
                     <h4 className="font-semibold text-white">Practice Problems</h4>
                     <div className="relative">
-                      <Progress value={getTopicProgress(selectedTopic)} className="w-32 h-2 bg-slate-800" />
+                      <Progress value={selectedTopic.progress} className="w-32 h-2 bg-slate-800" />
                     </div>
                   </div>
 
@@ -461,17 +541,31 @@ export default function RoadmapPage() {
                     {selectedTopic.problems.map((problem) => (
                       <div
                         key={problem.id}
-                        className="flex items-center justify-between rounded-lg border border-slate-700/50 p-4 bg-slate-800/30 hover:bg-slate-800/50 transition-all duration-300"
+                        className={cn(
+                          "flex items-center justify-between rounded-lg border p-4 transition-all duration-300",
+                          problem.isCompleted
+                            ? "border-green-500/50 bg-green-900/20"
+                            : "border-slate-700/50 bg-slate-800/30 hover:bg-slate-800/50",
+                        )}
                       >
                         <div className="flex items-center gap-3">
                           <div className="flex h-8 w-8 items-center justify-center">
-                            <Circle className="h-5 w-5 text-slate-400" />
+                            {problem.isCompleted ? (
+                              <CheckCircle2 className="h-5 w-5 text-green-400" />
+                            ) : (
+                              <Circle className="h-5 w-5 text-slate-400" />
+                            )}
                           </div>
                           <div>
-                            <div className="font-medium text-white">{problem.title}</div>
+                            <div className={cn("font-medium text-white", problem.isCompleted && "text-green-300")}>
+                              {problem.title}
+                            </div>
                             <div className="flex items-center gap-2 mt-1">
                               <Badge className={getDifficultyColor(problem.difficulty)}>{problem.difficulty}</Badge>
                               <span className="text-xs text-slate-400">{problem.platform}</span>
+                              {problem.isCompleted && (
+                                <Badge className="bg-green-400/20 text-green-300 border-green-400/30">✓ Solved</Badge>
+                              )}
                             </div>
                           </div>
                         </div>

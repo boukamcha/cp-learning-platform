@@ -5,7 +5,8 @@ import { UserCompletedProblem } from './entities/user-completed-problem.entity';
 import { UserCompletedTopic } from './entities/user-completed-topic.entity';
 import { RoadmapService } from '../roadmap/roadmap.service';
 import { AuthService } from '../auth/auth.service';
-
+import { Inject, forwardRef } from '@nestjs/common';
+import { UserProgressSummaryDto } from './dto/user-progress-summary.dto';
 
 
 
@@ -17,6 +18,7 @@ export class UserProgressService {
         private userCompletedProblemRepo: Repository<UserCompletedProblem>,
         @InjectRepository(UserCompletedTopic)
         private userCompletedTopicRepo: Repository<UserCompletedTopic>,
+        @Inject(forwardRef(() => RoadmapService))
         private roadmapService: RoadmapService,
         private authService: AuthService,
     ) {}
@@ -59,12 +61,14 @@ export class UserProgressService {
     async getCompletedProblemsByUser(userId: number): Promise<UserCompletedProblem[]> {
         return this.userCompletedProblemRepo.find({
             where: { user: { id: userId } },
+            relations: ['user', 'problem']
         });
     }
 
     async getCompletedTopicsByUser(userId: number): Promise<UserCompletedTopic[]> {
         return this.userCompletedTopicRepo.find({
             where: { user: { id: userId } },  
+            relations: ['user', 'topic'],
         }); 
     }
 
@@ -119,6 +123,48 @@ export class UserProgressService {
             where: { user: { id: userId } },
         })
     }
+
+
+    async getUserProgressSummary(userId: number): Promise<UserProgressSummaryDto> {
+  // Fetch user progress info (replace with your actual data fetching logic)
+  const user = await this.authService.getUserById(userId);
+  if (!user) {
+    throw new Error('User not found');
+  }
+
+  // Fetch completed topics and problems counts
+  const completedTopics = await this.userCompletedTopicRepo.count({where: { user: { id: userId } }});
+  const totalTopics = await this.roadmapService.countAllTopics(); // implement this method to count all topics
+
+  const problemsSolved = await this.userCompletedProblemRepo.count({ where: { user: { id: userId } } });
+
+  const level = user.level ?? 1; // or from your user progress table
+  const xp = user.xp ?? 0;
+  const nextLevelXp = this.calculateNextLevelXp(level); // implement this logic
+
+  
+  const studyStreak = await this.calculateStudyStreak(userId); 
+
+  return {
+    level,
+    xp,
+    nextLevelXp,
+    topicsCompleted: completedTopics,
+    totalTopics,
+    problemsSolved,
+    studyStreak,
+  };
+}
+
+calculateNextLevelXp(level: number): number {
+  return 100 * level * level;
+}
+
+// Example stub for study streak calculation
+async calculateStudyStreak(userId: number): Promise<number> {
+  
+  return 5;
+}
 
 
 }

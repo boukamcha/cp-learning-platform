@@ -6,6 +6,9 @@ import { Level } from './entities/level.entity';
 import { Topic } from './entities/topic.entity';
 import { Resource } from './entities/resource.entity';
 import { extractContestIdAndIndex } from '../utils/codeforces';
+import { RoadmapLevelDto } from './dto/roadmap.dto';
+import { UserProgressService } from '../progress/progress.service';
+import { Inject, forwardRef } from '@nestjs/common';
 
 
 
@@ -20,6 +23,8 @@ export class RoadmapService {
     private problemRepository: Repository<Problem>,
     @InjectRepository(Resource) 
     private resourceRepository: Repository<Resource>,
+    @Inject(forwardRef(() => UserProgressService))
+    private userProgressService: UserProgressService, // Assuming you have a UserProgressService to handle user progress
     ) {}
 
     async countProblemsByTopic(topicId: number): Promise<number> {
@@ -48,6 +53,8 @@ export class RoadmapService {
             relations: ['topic'],
         });
     }
+
+    
 
 
 
@@ -96,6 +103,69 @@ export class RoadmapService {
         }
       }
     }
+  }
+
+
+  async getRoadmapForUser(userId: number): Promise<RoadmapLevelDto[]> {
+  const levels = await this.levelRepository.find({
+    relations: ['topics', 'topics.problems', 'topics.resources'],
+    
+  });
+
+  const completedTopicIds = await this.userProgressService.getCompletedTopicsByUser(userId)
+    
+
+  const completedProblemIds = await this.userProgressService.getCompletedProblemsByUser(userId)
+    
+  console.log("Completed Topic IDs:", completedTopicIds);
+  console.log("Completed Problem IDs:", completedProblemIds);
+  const completedTopicsSet = new Set(completedTopicIds.map(t => t.topic.id));
+  const completedProblemsSet = new Set(completedProblemIds.map(p => p.problem.id));
+
+  const roadmap = levels.map(level => ({
+    level: level.id,
+    title: level.name,
+    description: '', 
+    emoji: '', 
+    topics: level.topics.map(topic => {
+      const problems = topic.problems.map(problem => ({
+        id: String(problem.id),
+        title: problem.title,
+        platform: 'Codeforces', 
+        difficulty: 'Unknown',
+        url: problem.link,
+        isCompleted: completedProblemsSet.has(problem.id),
+      }));
+
+      const progress = problems.length
+        ? Math.round((problems.filter(p => p.isCompleted).length / problems.length) * 100)
+        : 0;
+
+      return {
+        id: String(topic.id),
+        title: topic.name,
+        description: topic.description,
+        level: level.id,
+        levelTitle: level.name,
+        estimatedHours: 1, // add field in DB if needed
+        problems,
+        resources: topic.resources.map(resource => ({
+          title: resource.title,
+          type: 'article', 
+          url: resource.link,
+        })),
+        progress,
+        isCompleted: completedTopicsSet.has(topic.id),
+        isUnlocked: true, 
+      };
+    }),
+  }));
+
+  return roadmap;
+}
+
+async countAllTopics(): Promise<number> {
+    return this.topicRepository.count();
   }
 
 

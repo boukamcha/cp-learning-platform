@@ -7,10 +7,11 @@ import { UserCompletedTopic } from './entities/user-completed-topic.entity';
 import { RoadmapModule } from '../roadmap/roadmap.module';
 import { AuthModule } from '../auth/auth.module';
 import { JwtModule } from '@nestjs/jwt';
+import { forwardRef } from '@nestjs/common';
 
 
 @Module({
-  imports: [TypeOrmModule.forFeature([UserCompletedProblem,UserCompletedTopic]),RoadmapModule,AuthModule,JwtModule],
+  imports: [TypeOrmModule.forFeature([UserCompletedProblem,UserCompletedTopic]),forwardRef(() =>RoadmapModule),AuthModule,JwtModule],
   providers: [UserProgressService],
   controllers: [UserProgressController],
   exports: [UserProgressService],

@@ -8,17 +8,26 @@ export class UserProgressController {
     constructor(private readonly userProgressService: UserProgressService) {}
 
     @UseGuards(JWTAuthGuard)
-    @Post('sync/codeforces')
+    @Post('sync-codeforces')
     async syncCodeforces(@Req() req) {
         const userId = req.user.userId; // Assuming the user ID is stored in the request object
         const result = await this.userProgressService.syncWithCodeforces(userId);
-        return { message: `${result.newCompletions} new problems marked as completed.` };
+        return {
+            success: true,
+            message: `${result.newCompletions} new problems marked as completed.`,
+            updatedProblems: result.newCompletions,
+        };
     }
 
-    @Get(':userId/solved-count')
-    async getSolvedProblemCount(@Param('userId', ParseIntPipe) userId: number) {
-        const count = await this.userProgressService.getSolvedProblemCount(userId);
-        return { userId, solvedCount: count };
+    
+
+    @UseGuards(JWTAuthGuard)
+    @Get('summary')
+    async getProgressSummary(@Req() req) {
+        const userId = req.user.userId;
+        const summary = await this.userProgressService.getUserProgressSummary(userId);
+        return summary;
     }
+
 
 }

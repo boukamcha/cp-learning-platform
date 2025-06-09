@@ -6,6 +6,7 @@ import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
 import { JwtPayload } from './jwt-payload.interface';
 import { UnauthorizedException } from '@nestjs/common';
+import { Request } from 'express';
 
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
@@ -13,9 +14,16 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private userRepository: Repository<User>,
   ) {
     super({
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      jwtFromRequest: JwtStrategy.extractJWTFromCookie,
       secretOrKey: 'secretKey',
     });
+  }
+
+  private static extractJWTFromCookie(req: Request): string | null {
+    if (req.cookies && req.cookies.token) {
+      return req.cookies.token;
+    }
+    return null;
   }
 
   async validate(payload: JwtPayload): Promise<User> {
