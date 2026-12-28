@@ -9,8 +9,8 @@
           {"title":"Again Twenty Five!","link":"https://codeforces.com/problemset/problem/630/A"},
           {"title":"Tricky Sum","link":"https://codeforces.com/problemset/problem/598/A"},
           {"title":"Divisibility Problem","link":"https://codeforces.com/problemset/problem/1328/A"},
-          {"title":"Calculating Function","lnik":"https://codeforces.com/problemset/problem/486/A"},
-          {"title":"Promo","lnik":"https://codeforces.com/problemset/problem/1697/B"}
+          {"title":"Calculating Function","link":"https://codeforces.com/problemset/problem/486/A"},
+          {"title":"Promo","link":"https://codeforces.com/problemset/problem/1697/B"}
         ],
         "resources": [
           {"title":"Mastering Big O Notation: Understanding Time and Space Complexity in Algorithms | Chinenye Okeke","link":"https://medium.com/@DevChy/introduction-to-big-o-notation-time-and-space-complexity-f747ea5bca58"},
@@ -63,9 +63,7 @@
       {
         "name": "Brute Force",
         "description": "Explore exhaustive search methods for small inputs.",
-        "problems": [
-          {"title":"","link":""}
-        ],
+        "problems": [],
         "resources": []
       },
       {
@@ -132,7 +130,7 @@
         "problems": [],
         "resources": [
           {"title":"C++ Arrays","link":"https://www.programiz.com/cpp-programming/arrays"},
-          {"title":"C++ Multidimensional Arrays | Programiz","link":"C++ Multidimensional Arrays | Programiz"},
+          {"title":"C++ Multidimensional Arrays | Programiz","link":"https://www.programiz.com/cpp-programming/multidimensional-arrays"},
           {"title":"C++ Vectors | Programiz","link":"https://www.programiz.com/cpp-programming/vectors"},
           {"title":" Complete C++ STL in 1 Video | Time Complexity and Notes | take U forward","link":"https://www.youtube.com/watch?v=RRVYpIET_RU&ab_channel=takeUforward"}
         ]

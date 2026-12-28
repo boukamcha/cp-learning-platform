@@ -6,6 +6,7 @@ import { join } from 'path';
 
 
 async function bootstrap() {
+    process.env.BACKGROUND_JOBS = 'off';
     const app = await NestFactory.createApplicationContext(AppModule);
     const roadmapService = app.get(RoadmapService);
 
@@ -13,8 +14,8 @@ async function bootstrap() {
     const roadmap = JSON.parse(readFileSync(roadmapPath, 'utf-8'));
 
 
-    await roadmapService.seedFromRoadmap(roadmap);
-    console.log('Roadmap seeding complete');
+    const seeded = await roadmapService.seedFromRoadmap(roadmap);
+    console.log(seeded ? 'Roadmap seeding complete' : 'Roadmap already loaded, nothing to do');
 
     await app.close();
 }
