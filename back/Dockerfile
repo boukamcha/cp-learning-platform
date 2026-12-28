@@ -1,5 +1,7 @@
 FROM node:22-slim AS build
 WORKDIR /app
+# Embeddings run on the CPU: do not download the large GPU libraries
+ENV ONNXRUNTIME_NODE_INSTALL=skip
 COPY package*.json ./
 RUN npm ci
 COPY . .

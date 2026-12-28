@@ -11,6 +11,9 @@ jobs:
   back:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: back } }
+    env:
+      # Embeddings run on the CPU: do not download the large GPU libraries
+      ONNXRUNTIME_NODE_INSTALL: skip
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
