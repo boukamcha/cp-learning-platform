@@ -1,46 +1,30 @@
-import { Controller, Post, Body, BadRequestException, Req, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  HttpCode,
+  Post,
+  Req,
+  UseGuards,
+  ValidationPipe,
+} from '@nestjs/common';
 import { ChatService } from './chat.service';
+import { ChatMessageDto } from './dto/chat-message.dto';
 import { JWTAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @Controller('coach')
+@UseGuards(JWTAuthGuard)
 export class ChatController {
   constructor(private readonly chatService: ChatService) {}
 
-  @UseGuards(JWTAuthGuard)
   @Post('chat')
-  async handleChat(
-    @Body() body: {message: string },
-    @Req() req
-  ) {
-    console.log(req.user);
-
-    if (!req.user.codeforcesHandle) {
-      throw new BadRequestException('Codeforces handle is required');
-    }
-
-    if (!body.message) {
-      throw new BadRequestException('Message cannot be empty');
-    }
-
-    try {
-      return await this.chatService.chat(req.user.codeforcesHandle, body.message);
-    } catch (error) {
-      throw new BadRequestException(error.message);
-    }
+  @HttpCode(200)
+  chat(@Body(ValidationPipe) body: ChatMessageDto, @Req() req) {
+    return this.chatService.chat(req.user.userId, body.message);
   }
 
-  @UseGuards(JWTAuthGuard)
   @Post('advice')
-  async getAdvice(
-  @Req() req) {
-    if (!req.user.codeforcesHandle) {
-      throw new BadRequestException('Codeforces handle is required');
-    }
-
-    try {
-      return await this.chatService.getAdvice(req.user.codeforcesHandle);
-    } catch (error) {
-      throw new BadRequestException(error.message);
-    }
+  @HttpCode(200)
+  getAdvice(@Req() req) {
+    return this.chatService.getAdvice(req.user.userId);
   }
 }
