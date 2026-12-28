@@ -86,7 +86,9 @@ export class RoadmapService {
     return await this.resourceRepository.save(resource);
   }
 
-  async seedFromRoadmap(roadmap: any) {
+  /** Returns false, changing nothing, if a roadmap is already loaded. */
+  async seedFromRoadmap(roadmap: any): Promise<boolean> {
+    if ((await this.levelRepository.count()) > 0) return false;
     for (const levelData of roadmap) {
       const level = await this.createLevel(levelData.name);
 
@@ -94,7 +96,7 @@ export class RoadmapService {
         const topic = await this.createTopic(topicData.name, topicData.description, level);
 
         for (const problemData of topicData.problems) {
-          const link = problemData.link ?? problemData.lnik;
+          const link = problemData.link;
           await this.createProblem(problemData.title, link, topic);
         }
 
@@ -103,13 +105,14 @@ export class RoadmapService {
         }
       }
     }
+    return true;
   }
 
 
   async getRoadmapForUser(userId: number): Promise<RoadmapLevelDto[]> {
   const levels = await this.levelRepository.find({
     relations: ['topics', 'topics.problems', 'topics.resources'],
-    
+    order: { id: 'ASC', topics: { id: 'ASC', problems: { id: 'ASC' }, resources: { id: 'ASC' } } },
   });
 
   const completedTopicIds = await this.userProgressService.getCompletedTopicsByUser(userId)
@@ -117,8 +120,6 @@ export class RoadmapService {
 
   const completedProblemIds = await this.userProgressService.getCompletedProblemsByUser(userId)
     
-  console.log("Completed Topic IDs:", completedTopicIds);
-  console.log("Completed Problem IDs:", completedProblemIds);
   const completedTopicsSet = new Set(completedTopicIds.map(t => t.topic.id));
   const completedProblemsSet = new Set(completedProblemIds.map(p => p.problem.id));
 

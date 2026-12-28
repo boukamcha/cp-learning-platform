@@ -8,9 +8,9 @@ import { Resource } from './entities/resource.entity';
 import { RoadmapService } from './roadmap.service';
 import { RoadmapController } from './roadmap.controller';
 import { JwtModule } from '@nestjs/jwt';
-import { UserProgressModule } from 'src/progress/progress.module';
+import { UserProgressModule } from '../progress/progress.module';
 import { forwardRef } from '@nestjs/common';
-import { AuthModule } from 'src/auth/auth.module';
+import { AuthModule } from '../auth/auth.module';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Level, Topic, Problem, Resource]),JwtModule,forwardRef(() => UserProgressModule),AuthModule],

@@ -14,6 +14,8 @@ import { Separator } from "@/components/ui/separator"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Progress } from "@/components/ui/progress"
+import { API_BASE_URL } from "@/lib/config"
+import { getErrorMessage } from "@/lib/api"
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false)
@@ -36,7 +38,7 @@ export default function SignupPage() {
     { text: "Contains uppercase letter", met: /[A-Z]/.test(formData.password) },
     { text: "Contains lowercase letter", met: /[a-z]/.test(formData.password) },
     { text: "Contains number", met: /\d/.test(formData.password) },
-    { text: "Contains special character", met: /[!@#$%^&*(),.?":{}|<>]/.test(formData.password) },
+    { text: "Contains special character", met: /[^A-Za-z0-9\s]/.test(formData.password) },
   ]
 
   const passwordStrength = passwordRequirements.filter((req) => req.met).length
@@ -55,7 +57,7 @@ export default function SignupPage() {
     return;
   }
 
-  if (passwordStrength < 4) {
+  if (passwordStrength < passwordRequirements.length) {
     setError("Password doesn't meet security requirements");
     return;
   }
@@ -72,10 +74,9 @@ export default function SignupPage() {
 
   setIsLoading(true);
   setError("");
-  console.log("Submitting form data:", formData);
 
   try {
-    const response = await fetch("http://localhost:3000/auth/register", {
+    const response = await fetch(`${API_BASE_URL}/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -89,8 +90,7 @@ export default function SignupPage() {
     
 
     if (!response.ok) {
-      const data = await response.json();
-      setError(data.error || "Something went wrong. Please try again.");
+      setError(await getErrorMessage(response, "Something went wrong. Please try again."));
       return;
     }
 

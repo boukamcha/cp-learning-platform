@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
-import { Message, Suggestion, QuickQuestion, KnowledgeBaseItem } from "../types"
+import { Message, Suggestion, QuickQuestion } from "../types"
 import { api } from "@/lib/api"
 
 const quickQuestions: QuickQuestion[] = [
@@ -23,21 +23,6 @@ const quickQuestions: QuickQuestion[] = [
   { question: "What's the learning path for advanced graph algorithms?" },
 ]
 
-const knowledgeBase: Record<string, KnowledgeBaseItem> = {
-  "dynamic programming": {
-    content: "Dynamic Programming is one of the most important techniques in competitive programming...",
-    suggestions: [
-      {
-        type: "tutorial",
-        title: "DP for Beginners - USACO Guide",
-        description: "Comprehensive introduction to dynamic programming concepts",
-        url: "https://usaco.guide/gold/intro-dp",
-        category: "Tutorial",
-      }
-    ]
-  }
-}
-
 export default function ChatbotPage() {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -49,7 +34,6 @@ export default function ChatbotPage() {
   ])
   const [input, setInput] = useState("")
   const [isTyping, setIsTyping] = useState(false)
-  const [handle, setHandle] = useState("")
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -78,14 +62,18 @@ export default function ChatbotPage() {
     try {
       
       const response = await api.sendChatMessage( input)
-      console.log("API Response:", response)
 
       const botMessage: Message = {
         id: (Date.now() + 1).toString(),
         type: "bot",
         content: response.response,
         timestamp: new Date(),
-        suggestions: api.parseSuggestions(response.response),
+        suggestions: response.sources.map((source): Suggestion => ({
+          type: "resource",
+          title: `[${source.id}] ${source.title}`,
+          description: `From the roadmap topic: ${source.topic}`,
+          url: source.url,
+        })),
       }
 
       setMessages((prev) => [...prev, botMessage])
@@ -93,7 +81,7 @@ export default function ChatbotPage() {
       const botMessage: Message = {
         id: (Date.now() + 1).toString(),
         type: "bot",
-        content: "Sorry, I encountered an error. Please try again later.",
+        content: error instanceof Error ? error.message : "Sorry, I encountered an error. Please try again later.",
         timestamp: new Date(),
       }
       setMessages((prev) => [...prev, botMessage])
@@ -153,7 +141,7 @@ export default function ChatbotPage() {
               </div>
               <div>
                 <h1 className="text-xl font-bold">CP Learning Guide</h1>
-                <p className="text-sm text-muted-foreground">Powered by youkn0wwho.academy curriculum</p>
+                <p className="text-sm text-muted-foreground">Answers cite your roadmap resources</p>
               </div>
             </div>
           </div>
@@ -207,7 +195,7 @@ export default function ChatbotPage() {
 
                       <div className={cn("max-w-[85%] space-y-3", message.type === "user" ? "items-end" : "items-start")}>
                         <div className={cn(
-                          "rounded-2xl px-4 py-3 text-sm leading-relaxed",
+                          "rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap",
                           message.type === "user"
                             ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white"
                             : "bg-white border shadow-sm",
@@ -218,7 +206,8 @@ export default function ChatbotPage() {
                         {message.suggestions && message.suggestions.length > 0 && (
                           <div className="space-y-2 w-full">
                             {message.suggestions.map((suggestion, index) => (
-                              <Card key={index} className={cn("border transition-all cursor-pointer", getSuggestionColor(suggestion.type))}>
+                              <a key={index} href={suggestion.url} target="_blank" rel="noopener noreferrer" className="block">
+                              <Card className={cn("border transition-all cursor-pointer", getSuggestionColor(suggestion.type))}>
                                 <CardContent className="p-3">
                                   <div className="flex items-start gap-3">
                                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white shadow-sm flex-shrink-0">
@@ -248,6 +237,7 @@ export default function ChatbotPage() {
                                   </div>
                                 </CardContent>
                               </Card>
+                              </a>
                             ))}
                           </div>
                         )}
@@ -294,7 +284,7 @@ export default function ChatbotPage() {
                   </Button>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">
-                  Powered by youkn0wwho.academy curriculum • Ask about any CP topic or learning guidance
+                  Answers cite the resources in your roadmap • Ask about any CP topic or learning guidance
                 </p>
               </div>
             </Card>

@@ -2,7 +2,7 @@ import { Controller, Get } from '@nestjs/common';
 import { RoadmapService } from './roadmap.service';
 import { RoadmapLevelDto } from './dto/roadmap.dto';
 import { Req, UseGuards } from '@nestjs/common';
-import { JWTAuthGuard } from 'src/auth/guards/jwt-auth.guard';
+import { JWTAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @Controller('roadmap')
 export class RoadmapController {

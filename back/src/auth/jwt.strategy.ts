@@ -7,6 +7,7 @@ import { Repository } from 'typeorm';
 import { JwtPayload } from './jwt-payload.interface';
 import { UnauthorizedException } from '@nestjs/common';
 import { Request } from 'express';
+import { getJwtSecret } from '../common/config';
 
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
@@ -15,7 +16,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   ) {
     super({
       jwtFromRequest: JwtStrategy.extractJWTFromCookie,
-      secretOrKey: 'secretKey',
+      secretOrKey: getJwtSecret(),
     });
   }
 

@@ -12,20 +12,12 @@ import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 import { UserLoginDto } from './dto/user-login.dto';
 import { UserRegisterDto } from './dto/user-register.dto';
-import axios from 'axios';
-import { BadRequestException } from '@nestjs/common';
-
-
-
-const LEVEL_THRESHOLDS = [0, 100, 300, 600, 1000, 1500]; 
-function getLevelFromXp(xp: number): number {
-  for (let i = LEVEL_THRESHOLDS.length - 1; i >= 0; i--) {
-    if (xp >= LEVEL_THRESHOLDS[i]) {
-      return i + 1;
-    }
-  }
-  return 1;
-}
+import {
+  CodeforcesClient,
+  CodeforcesRequestError,
+} from '../codeforces/codeforces.client';
+import { BadRequestException, BadGatewayException } from '@nestjs/common';
+import { PublicUserDto } from './dto/public-user.dto';
 
 @Injectable()
 export class AuthService {
@@ -33,6 +25,7 @@ export class AuthService {
     @InjectRepository(User)
     private userRepository: Repository<User>,
     private jwtService: JwtService,
+    private codeforces: CodeforcesClient,
   ) {}
 
   async register(registerAuthDto: UserRegisterDto): Promise<void> {
@@ -41,14 +34,13 @@ export class AuthService {
 
     if (codeforcesHandle) {
       try {
-        const response = await axios.get(`https://codeforces.com/api/user.info?handles=${codeforcesHandle}`);
-        if (response.data.status !== 'OK') {
+        const userInfo = await this.codeforces.getUser(codeforcesHandle);
+        rating = userInfo.rating || 800; // Default to 800 if unrated
+      } catch (err) {
+        if (err instanceof CodeforcesRequestError) {
           throw new BadRequestException('Invalid Codeforces handle');
         }
-        const userInfo = response.data.result[0]; // user info is in result[0]
-        rating = userInfo.rating || 800; // Default to 800 if unrate
-      } catch (err) {
-        throw new BadRequestException('Invalid Codeforces handle');
+        throw new BadGatewayException('Codeforces is unavailable, try again later');
       }
     }
 
@@ -65,7 +57,7 @@ export class AuthService {
       await this.userRepository.save(user);
     } catch (error) {
       if (error.code === '23505') {
-        throw new ConflictException('Username already taken');
+        throw new ConflictException('Username or email already taken');
       } else {
         throw new InternalServerErrorException(error.message);
 
@@ -82,7 +74,6 @@ export class AuthService {
         username: username,
       })
       .getOne();
-    console.log(username);
     if (!user) throw new NotFoundException('Wrong username or password');
 
     // Check password if user exists
@@ -120,16 +111,18 @@ export class AuthService {
     return level;
   }
 
-
-  async addXpToUser(userId: number, xpToAdd: number): Promise<User> {
-    const user = await this.getUserById(userId);
-    if (!user) {
-      throw new Error('User not found');
-    }
-    user.xp = user.xp  + xpToAdd;
-    user.level = getLevelFromXp(user.xp);
-
-    return this.userRepository.save(user);
+  /** What any signed-in user may see about another user. */
+  async getPublicProfile(id: number): Promise<PublicUserDto> {
+    const user = await this.userRepository.findOneBy({ id });
+    if (!user) throw new NotFoundException('User not found');
+    return {
+      id: user.id,
+      username: user.username,
+      codeforcesHandle: user.codeforcesHandle,
+      rating: user.rating,
+      level: user.level,
+      xp: user.xp,
+    };
   }
 
 }

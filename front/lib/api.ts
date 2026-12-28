@@ -1,8 +1,23 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000"
+import { API_BASE_URL } from "./config"
+
+/** The reason the API gave for a failed request. Validation errors come as a list. */
+export async function getErrorMessage(response: Response, fallback: string): Promise<string> {
+  const message = (await response.json().catch(() => null))?.message
+  if (Array.isArray(message) && message.length > 0) return message.join(". ")
+  return typeof message === "string" ? message : fallback
+}
+
+/** A roadmap resource the answer cites as [id]. */
+export interface ChatSource {
+  id: number
+  title: string
+  url: string
+  topic: string
+}
 
 interface ChatResponse {
   response: string
-  conversationId: string
+  sources: ChatSource[]
 }
 
 export async function sendChatMessage( message: string): Promise<ChatResponse> {
@@ -18,51 +33,59 @@ export async function sendChatMessage( message: string): Promise<ChatResponse> {
   })
 
   if (!response.ok) {
-    throw new Error("Failed to send message")
+    throw new Error(await getErrorMessage(response, "Failed to send message"))
   }
 
   return response.json()
 }
 
-export async function getAdvice(handle: string): Promise<ChatResponse> {
-  const response = await fetch(`${API_BASE_URL}/coach/advice`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      handle,
-    }),
-    credentials: "include",
-  })
-
+async function getJson<T>(path: string): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${path}`, { credentials: "include" })
   if (!response.ok) {
-    throw new Error("Failed to get advice")
+    throw new Error(`Request to ${path} failed with status ${response.status}`)
   }
-
   return response.json()
 }
 
-function extractHandle(text: string): string | null {
-  const handleRegex = /(?:handle|cf|codeforces)[:\s]*([a-zA-Z0-9_-]+)/i
-  const matches = text.match(handleRegex)
-  return matches ? matches[1] : null
+export interface RecommendedProblem {
+  name: string
+  link: string
+  rating: number
+  tags: string[]
+  focusTags: string[]
 }
 
-function parseSuggestions(response: string): any[] {
-  try {
-    const suggestionsMatch = response.match(/SUGGESTIONS:([\s\S]*)/)
-    if (suggestionsMatch) {
-      return JSON.parse(suggestionsMatch[1].trim())
-    }
-    return []
-  } catch {
-    return []
-  }
+export function getRecommendations(mode: "normal" | "challenge", limit: number) {
+  return getJson<{ problems: RecommendedProblem[] }>(`/recommendation?mode=${mode}&limit=${limit}`)
 }
-export const  api = {
+
+export type Timeframe = "all-time" | "monthly" | "weekly"
+
+export interface LeaderboardUser {
+  id: number
+  name: string
+  xp: number
+  level: number
+  rank: number
+  codeforcesHandle: string
+  codeforcesRating: number
+  problemsSolved: number
+  topicsCompleted: number
+  studyStreak: number
+  weeklyXp: number
+  monthlyXp: number
+}
+
+export interface Leaderboard {
+  users: LeaderboardUser[]
+  currentUser: LeaderboardUser | null
+  totals: { users: number; problemsSolved: number; activeThisWeek: number }
+}
+
+export function getLeaderboard(timeframe: Timeframe) {
+  return getJson<Leaderboard>(`/leaderboard?timeframe=${timeframe}`)
+}
+
+export const api = {
   sendChatMessage,
-  getAdvice,
-  extractHandle,
-  parseSuggestions
 }

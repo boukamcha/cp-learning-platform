@@ -1,13 +1,15 @@
 import { Module } from '@nestjs/common';
+import { HttpModule } from '@nestjs/axios';
+import { JwtModule } from '@nestjs/jwt';
 import { ChatService } from './chat.service';
 import { ChatController } from './chat.controller';
-import { HttpModule, HttpService } from '@nestjs/axios';
-import { JwtModule } from '@nestjs/jwt';
-import { AuthModule } from 'src/auth/auth.module';
+import { AuthModule } from '../auth/auth.module';
+import { RagModule } from '../rag/rag.module';
+import { RecommendationModule } from '../recommendation/recommendation.module';
 
 @Module({
-  imports:[HttpModule,JwtModule,AuthModule],
+  imports: [HttpModule, JwtModule, AuthModule, RagModule, RecommendationModule],
   providers: [ChatService],
-  controllers: [ChatController]
+  controllers: [ChatController],
 })
 export class ChatModule {}

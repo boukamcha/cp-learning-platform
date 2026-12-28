@@ -1,4 +1,6 @@
-import { Module } from '@nestjs/common';
+import { ClassSerializerInterceptor, Module } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { ScheduleModule } from '@nestjs/schedule';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
@@ -8,16 +10,15 @@ import { RoadmapModule } from './roadmap/roadmap.module';
 import { UserProgressModule } from './progress/progress.module';
 import { RecommendationModule } from './recommendation/recommendation.module';
 import { ChatModule } from './chat/chat.module';
-import { HttpModule, HttpService } from '@nestjs/axios';
-import { User } from './auth/entities/user.entity';
+import { LeaderboardModule } from './leaderboard/leaderboard.module';
+import { RagModule } from './rag/rag.module';
 
 config();
 
 
 @Module({
   imports: [
-    HttpModule,
-    AuthModule,
+    ScheduleModule.forRoot(),
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.DB_HOST,
@@ -25,7 +26,6 @@ config();
       username: process.env.DB_USERNAME,
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
-      entities: ['dist/**/*.entity{.ts,.js}'],
       autoLoadEntities: true,
       synchronize: true,
     }),
@@ -34,8 +34,14 @@ config();
     UserProgressModule,
     RecommendationModule,
     ChatModule,
+    LeaderboardModule,
+    RagModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    // Makes @Exclude() on entities take effect in every response
+    { provide: APP_INTERCEPTOR, useClass: ClassSerializerInterceptor },
+  ],
 })
 export class AppModule {}
