@@ -7,6 +7,7 @@ import {
   } from '@nestjs/common';
   import { JwtService } from '@nestjs/jwt';
   import { Request } from 'express';
+import { getJwtSecret } from '../../common/config';
 import { AuthService } from '../auth.service'; // Assuming you have an AuthService for user validation
   
   @Injectable()
@@ -24,11 +25,9 @@ import { AuthService } from '../auth.service'; // Assuming you have an AuthServi
 
       try {
         const payload = await this.jwtService.verifyAsync(token, {
-          secret: 'secretKey',
+          secret: getJwtSecret(),
         });
-        console.log('JWT payload:', payload);
         const user= await this.authService.getUserById(payload.userId);
-                console.log('User:', user);
         payload.codeforcesHandle = user.codeforcesHandle;
         request['user'] = payload;
       } catch {
