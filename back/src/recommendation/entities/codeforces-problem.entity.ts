@@ -1,7 +1,8 @@
 // src/problems/entities/problem.entity.ts
-import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+import { Entity, Column, Index, PrimaryGeneratedColumn, Unique } from 'typeorm';
 
 @Entity()
+@Unique(['contestId', 'index'])
 export class CodeforcesProblem {
   @PrimaryGeneratedColumn()
   id: number;
@@ -15,8 +16,9 @@ export class CodeforcesProblem {
   @Column()
   name: string;
 
-  @Column({ nullable: true })
-  rating: number;
+  @Index()
+  @Column({ type: 'int', nullable: true })
+  rating: number | null;
 
   @Column("text", { array: true })
   tags: string[];
