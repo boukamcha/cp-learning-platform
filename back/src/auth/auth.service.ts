@@ -57,7 +57,7 @@ export class AuthService {
       await this.userRepository.save(user);
     } catch (error) {
       if (error.code === '23505') {
-        throw new ConflictException('Username already taken');
+        throw new ConflictException('Username or email already taken');
       } else {
         throw new InternalServerErrorException(error.message);
 

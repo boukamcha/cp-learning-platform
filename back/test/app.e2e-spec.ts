@@ -188,7 +188,10 @@ describe('API (e2e)', () => {
       await http()
         .post('/auth/register')
         .send({ ...user, codeforcesHandle: 'dup' })
-        .expect(409);
+        .expect(409)
+        .expect(({ body }) =>
+          expect(body.message).toBe('Username or email already taken'),
+        );
       await http()
         .post('/auth/register')
         .send({ ...user, username: 'new', codeforcesHandle: 'ghost' })

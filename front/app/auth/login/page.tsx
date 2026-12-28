@@ -14,6 +14,7 @@ import { Separator } from "@/components/ui/separator"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { API_BASE_URL } from "@/lib/config"
+import { getErrorMessage } from "@/lib/api"
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
@@ -43,8 +44,7 @@ const handleSubmit = async (e: React.FormEvent) => {
     });
 
     if (!response.ok) {
-      const data = await response.json();
-      setError(data.error || "Invalid credentials");
+      setError(await getErrorMessage(response, "Invalid credentials"));
       return;
     }
     

@@ -1,5 +1,12 @@
 import { API_BASE_URL } from "./config"
 
+/** The reason the API gave for a failed request. Validation errors come as a list. */
+export async function getErrorMessage(response: Response, fallback: string): Promise<string> {
+  const message = (await response.json().catch(() => null))?.message
+  if (Array.isArray(message) && message.length > 0) return message.join(". ")
+  return typeof message === "string" ? message : fallback
+}
+
 /** A roadmap resource the answer cites as [id]. */
 export interface ChatSource {
   id: number
@@ -26,8 +33,7 @@ export async function sendChatMessage( message: string): Promise<ChatResponse> {
   })
 
   if (!response.ok) {
-    const error = await response.json().catch(() => null)
-    throw new Error(typeof error?.message === "string" ? error.message : "Failed to send message")
+    throw new Error(await getErrorMessage(response, "Failed to send message"))
   }
 
   return response.json()
