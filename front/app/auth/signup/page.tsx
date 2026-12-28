@@ -14,6 +14,7 @@ import { Separator } from "@/components/ui/separator"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Progress } from "@/components/ui/progress"
+import { API_BASE_URL } from "@/lib/config"
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false)
@@ -75,7 +76,7 @@ export default function SignupPage() {
   console.log("Submitting form data:", formData);
 
   try {
-    const response = await fetch("http://localhost:3000/auth/register", {
+    const response = await fetch(`${API_BASE_URL}/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

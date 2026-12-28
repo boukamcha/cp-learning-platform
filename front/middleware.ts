@@ -6,7 +6,7 @@ export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   const isAuthPage = pathname === '/auth/login' || pathname === '/auth/signup';
-  const isProtectedRoute = pathname === '/' || pathname.startsWith('/roadmap') || pathname.startsWith('/progress') ||pathname.startsWith('/profile');
+  const isProtectedRoute = pathname === '/' || pathname.startsWith('/roadmap') || pathname.startsWith('/progress') || pathname.startsWith('/profile') || pathname.startsWith('/leaderboard') || pathname.startsWith('/chatbot');
 
   // Redirect authenticated users away from auth pages
   if (isAuthPage && token) {
@@ -22,5 +22,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/', '/auth/login', '/auth/signup', '/roadmap/:path*', '/progress/:path*', '/profile/:path*'],
+  matcher: ['/', '/auth/login', '/auth/signup', '/roadmap/:path*', '/progress/:path*', '/profile/:path*', '/leaderboard/:path*', '/chatbot/:path*'],
 };

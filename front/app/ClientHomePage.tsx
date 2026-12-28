@@ -16,17 +16,18 @@ import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
 import { StudyTimeWidget } from "@/components/study-time-widget"
 import { logout } from "@/utils/auth"
+import { API_BASE_URL } from "@/lib/config"
 
 export default function ClientHomePage() {
   const [showAllTopics, setShowAllTopics] = useState(false)
   const [userStats, setUserStats] = useState({
-    level: 3,
-    xp: 280,
-    nextLevelXp: 400,
-    topicsCompleted: 12,
-    totalTopics: 35,
-    problemsSolved: 89,
-    studyStreak: 12,
+    level: 1,
+    xp: 0,
+    nextLevelXp: 100,
+    topicsCompleted: 0,
+    totalTopics: 0,
+    problemsSolved: 0,
+    studyStreak: 0,
   })
   const [recentActivity, setRecentActivity] = useState([])
 
@@ -38,9 +39,10 @@ export default function ClientHomePage() {
   const fetchUserStats = async () => {
     try {
       
-      const response = await fetch("http://localhost:3000/progress/summary", {
+      const response = await fetch(`${API_BASE_URL}/progress/summary`, {
          credentials: 'include'
        })
+      if (!response.ok) throw new Error(`status ${response.status}`)
       const data = await response.json()
       //
       // Expected data structure:
@@ -55,7 +57,6 @@ export default function ClientHomePage() {
       // }
       //
       setUserStats(data)
-      console.log(data)
     } catch (error) {
       console.error("Failed to fetch user stats:", error)
     }

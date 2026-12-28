@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { API_BASE_URL } from "@/lib/config"
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
@@ -31,7 +32,7 @@ const handleSubmit = async (e: React.FormEvent) => {
   setError("")
 
   try {
-    const response = await fetch("http://localhost:3000/auth/login", {
+    const response = await fetch(`${API_BASE_URL}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

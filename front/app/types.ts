@@ -20,8 +20,3 @@ export interface QuickQuestion {
   question: string
   icon?: React.ReactNode
 }
-
-export interface KnowledgeBaseItem {
-  content: string
-  suggestions: Suggestion[]
-}

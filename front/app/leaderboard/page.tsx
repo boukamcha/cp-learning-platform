@@ -7,156 +7,27 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-
-interface LeaderboardUser {
-  id: string
-  name: string
-  avatar?: string
-  xp: number
-  level: number
-  rank: number
-  codeforcesHandle: string
-  codeforcesRating?: number
-  problemsSolved: number
-  topicsCompleted: number
-  studyStreak: number
-  weeklyXp: number
-  monthlyXp: number
-}
+import { getLeaderboard, type Leaderboard, type LeaderboardUser, type Timeframe } from "@/lib/api"
 
 export default function LeaderboardPage() {
-  const [leaderboardData, setLeaderboardData] = useState<LeaderboardUser[]>([])
-  const [currentUser, setCurrentUser] = useState<LeaderboardUser | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-  const [timeframe, setTimeframe] = useState<"all-time" | "monthly" | "weekly">("all-time")
+  const [leaderboard, setLeaderboard] = useState<Leaderboard | null>(null)
+  const [hasError, setHasError] = useState(false)
+  const [timeframe, setTimeframe] = useState<Timeframe>("all-time")
 
   useEffect(() => {
-    fetchLeaderboardData()
-  }, [timeframe])
-
-  const fetchLeaderboardData = async () => {
-    try {
-      setIsLoading(true)
-
-      // TODO: Replace with your actual API endpoints
-      // const [leaderboardResponse, userResponse] = await Promise.all([
-      //   fetch(`/api/leaderboard?timeframe=${timeframe}`, {
-      //     headers: { 'Authorization': `Bearer ${token}` }
-      //   }),
-      //   fetch('/api/user/leaderboard-position', {
-      //     headers: { 'Authorization': `Bearer ${token}` }
-      //   })
-      // ])
-      //
-      // const leaderboardData = await leaderboardResponse.json()
-      // const userData = await userResponse.json()
-      //
-      // Expected leaderboard data structure:
-      // [
-      //   {
-      //     id: string,
-      //     name: string,
-      //     avatar?: string,
-      //     xp: number,
-      //     level: number,
-      //     rank: number,
-      //     codeforcesHandle: string,
-      //     codeforcesRating?: number,
-      //     problemsSolved: number,
-      //     topicsCompleted: number,
-      //     studyStreak: number,
-      //     weeklyXp: number,
-      //     monthlyXp: number
-      //   }
-      // ]
-      //
-      // Expected user data structure (current user's position):
-      // {
-      //   id: string,
-      //   name: string,
-      //   avatar?: string,
-      //   xp: number,
-      //   level: number,
-      //   rank: number,
-      //   codeforcesHandle: string,
-      //   codeforcesRating?: number,
-      //   problemsSolved: number,
-      //   topicsCompleted: number,
-      //   studyStreak: number,
-      //   weeklyXp: number,
-      //   monthlyXp: number
-      // }
-      //
-      // setLeaderboardData(leaderboardData)
-      // setCurrentUser(userData)
-
-      // Mock data for demonstration
-      const mockData: LeaderboardUser[] = [
-        {
-          id: "1",
-          name: "Alice Johnson",
-          xp: 15420,
-          level: 12,
-          rank: 1,
-          codeforcesHandle: "alice_codes",
-          codeforcesRating: 1850,
-          problemsSolved: 245,
-          topicsCompleted: 28,
-          studyStreak: 45,
-          weeklyXp: 1200,
-          monthlyXp: 4800,
-        },
-        {
-          id: "2",
-          name: "Bob Smith",
-          xp: 14200,
-          level: 11,
-          rank: 2,
-          codeforcesHandle: "bob_solver",
-          codeforcesRating: 1720,
-          problemsSolved: 198,
-          topicsCompleted: 25,
-          studyStreak: 32,
-          weeklyXp: 980,
-          monthlyXp: 3900,
-        },
-        {
-          id: "3",
-          name: "Charlie Brown",
-          xp: 13100,
-          level: 10,
-          rank: 3,
-          codeforcesHandle: "charlie_cp",
-          codeforcesRating: 1650,
-          problemsSolved: 176,
-          topicsCompleted: 22,
-          studyStreak: 28,
-          weeklyXp: 850,
-          monthlyXp: 3400,
-        },
-      ]
-
-      setLeaderboardData(mockData)
-      setCurrentUser({
-        id: "current",
-        name: "You",
-        xp: 8500,
-        level: 7,
-        rank: 15,
-        codeforcesHandle: "your_handle",
-        codeforcesRating: 1420,
-        problemsSolved: 89,
-        topicsCompleted: 12,
-        studyStreak: 12,
-        weeklyXp: 420,
-        monthlyXp: 1680,
+    // Ignore a slow answer for a tab the user has already left
+    let isCurrent = true
+    setHasError(false)
+    getLeaderboard(timeframe)
+      .then((data) => isCurrent && setLeaderboard(data))
+      .catch((error) => {
+        console.error("Failed to fetch leaderboard data:", error)
+        if (isCurrent) setHasError(true)
       })
-    } catch (error) {
-      console.error("Failed to fetch leaderboard data:", error)
-    } finally {
-      setIsLoading(false)
+    return () => {
+      isCurrent = false
     }
-  }
+  }, [timeframe])
 
   const getRankIcon = (rank: number) => {
     switch (rank) {
@@ -195,7 +66,20 @@ export default function LeaderboardPage() {
     }
   }
 
-  if (isLoading) {
+  if (hasError) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 flex items-center justify-center">
+        <div className="text-center">
+          <p className="mb-2">The leaderboard could not be loaded.</p>
+          <Link href="/" className="text-sm text-blue-600 hover:underline">
+            Back to Dashboard
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
+  if (!leaderboard) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 flex items-center justify-center">
         <div className="text-center">
@@ -205,6 +89,8 @@ export default function LeaderboardPage() {
       </div>
     )
   }
+
+  const { users: leaderboardData, currentUser, totals } = leaderboard
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
@@ -248,7 +134,7 @@ export default function LeaderboardPage() {
                       {getRankIcon(currentUser.rank)}
                     </div>
                     <Avatar className="h-12 w-12">
-                      <AvatarImage src={currentUser.avatar || "/placeholder.svg"} />
+                      <AvatarImage src="/placeholder.svg" />
                       <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                   </div>
@@ -266,7 +152,7 @@ export default function LeaderboardPage() {
           </Card>
         )}
 
-        <Tabs value={timeframe} onValueChange={(value) => setTimeframe(value as any)} className="space-y-6">
+        <Tabs value={timeframe} onValueChange={(value) => setTimeframe(value as Timeframe)} className="space-y-6">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="all-time">All Time</TabsTrigger>
             <TabsTrigger value="monthly">This Month</TabsTrigger>
@@ -284,7 +170,7 @@ export default function LeaderboardPage() {
                   <CardHeader className="text-center pb-2">
                     <div className="flex justify-center mb-2">{getRankIcon(user.rank)}</div>
                     <Avatar className="h-16 w-16 mx-auto mb-2">
-                      <AvatarImage src={user.avatar || "/placeholder.svg"} />
+                      <AvatarImage src="/placeholder.svg" />
                       <AvatarFallback className="text-lg">{user.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <CardTitle className="text-lg">{user.name}</CardTitle>
@@ -337,7 +223,7 @@ export default function LeaderboardPage() {
                           {user.rank <= 3 ? getRankIcon(user.rank) : <span className="font-bold">#{user.rank}</span>}
                         </div>
                         <Avatar className="h-10 w-10">
-                          <AvatarImage src={user.avatar || "/placeholder.svg"} />
+                          <AvatarImage src="/placeholder.svg" />
                           <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                         </Avatar>
                         <div>
@@ -385,8 +271,8 @@ export default function LeaderboardPage() {
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">1,247</div>
-              <p className="text-xs text-muted-foreground">+12% from last month</p>
+              <div className="text-2xl font-bold">{totals.users.toLocaleString()}</div>
+              <p className="text-xs text-muted-foreground">Registered learners</p>
             </CardContent>
           </Card>
 
@@ -396,8 +282,8 @@ export default function LeaderboardPage() {
               <Zap className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">24,891</div>
-              <p className="text-xs text-muted-foreground">+8% from last month</p>
+              <div className="text-2xl font-bold">{totals.problemsSolved.toLocaleString()}</div>
+              <p className="text-xs text-muted-foreground">Across all learners</p>
             </CardContent>
           </Card>
 
@@ -407,7 +293,7 @@ export default function LeaderboardPage() {
               <Star className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">892</div>
+              <div className="text-2xl font-bold">{totals.activeThisWeek.toLocaleString()}</div>
               <p className="text-xs text-muted-foreground">Active this week</p>
             </CardContent>
           </Card>

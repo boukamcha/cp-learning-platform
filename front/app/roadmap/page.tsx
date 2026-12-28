@@ -25,6 +25,7 @@ import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { API_BASE_URL } from "@/lib/config"
 
 // TODO: Replace with your backend data structure
 interface Topic {
@@ -91,10 +92,9 @@ export default function RoadmapPage() {
   const fetchRoadmapData = async () => {
   try {
     setIsLoading(true)
-    const response = await fetch("http://localhost:3000/roadmap", {
+    const response = await fetch(`${API_BASE_URL}/roadmap`, {
       credentials: 'include',
     })
-    console.log(response)
     if (!response.ok) {
       throw new Error('Failed to fetch roadmap data')
     }
@@ -123,12 +123,11 @@ export default function RoadmapPage() {
       setIsSyncing(true)
 
       
-      const response = await fetch("http://localhost:3000/progress/sync-codeforces", {
+      const response = await fetch(`${API_BASE_URL}/progress/sync-codeforces`, {
         method: "POST",
         credentials: 'include',
       })
       const result = await response.json()
-      console.log("Sync result:", result)
       //
       // Expected response:
       // {
