@@ -37,6 +37,10 @@ export class User {
   @Column()
   rating: number; 
 
+  // Newest Codeforces submission already imported; the next sync starts here
+  @Column({ type: 'int', nullable: true })
+  lastSubmissionId: number | null;
+
   @OneToMany(() => UserCompletedProblem, ucp => ucp.user)
   completedProblems: UserCompletedProblem[];
 

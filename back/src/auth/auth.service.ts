@@ -17,7 +17,6 @@ import {
   CodeforcesRequestError,
 } from '../codeforces/codeforces.client';
 import { BadRequestException, BadGatewayException } from '@nestjs/common';
-import { getLevelFromXp } from '../common/levels';
 import { PublicUserDto } from './dto/public-user.dto';
 
 @Injectable()
@@ -126,10 +125,4 @@ export class AuthService {
     };
   }
 
-  async addXpToUser(userId: number, xpToAdd: number): Promise<User> {
-    const user = await this.getUserById(userId);
-    user.xp = user.xp + xpToAdd;
-    user.level = getLevelFromXp(user.xp);
-    return this.userRepository.save(user);
-  }
 }
